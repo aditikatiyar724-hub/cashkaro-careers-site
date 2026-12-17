@@ -1,0 +1,51 @@
+/* Gallery: every team photo on one page, opened from Our Team's "View Complete Gallery" */
+@font-face{font-family:"Metropolis";src:url(fonts/Metropolis-Medium.otf) format("opentype");font-weight:500;font-display:swap}
+@font-face{font-family:"Metropolis";src:url(fonts/Metropolis-SemiBold.otf) format("opentype");font-weight:600;font-display:swap}
+@font-face{font-family:"Metropolis";src:url(fonts/Metropolis-ExtraBold.otf) format("opentype");font-weight:800;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"Metropolis",system-ui,sans-serif;color:#0e1430;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  --ink:#0e1430;--grey:#5b6072;--orange:#f07431;--blue:#1631ff;--ease:cubic-bezier(.22,1,.36,1)}
+img{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;border:0;background:none;cursor:pointer}
+
+.g-top{max-width:1240px;margin:0 auto;padding:40px 24px 0;display:flex;align-items:center;justify-content:space-between}
+.g-top .logo img{height:30px;width:auto}
+.g-back{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px 0 16px;border-radius:999px;border:1px solid #0000001a;font-weight:600;font-size:16px;color:var(--ink);
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.g-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g-back:hover,.g-back:focus-visible{background:var(--blue);border-color:var(--blue);color:#fff}
+.g-back:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+.g-head{max-width:1240px;margin:0 auto;padding:72px 24px 48px;text-align:center}
+.g-h{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.1;letter-spacing:-.035em}
+.g-h .n{color:var(--orange)}
+.g-line{margin-top:20px;font-weight:500;font-size:20px;line-height:1.5;color:var(--grey)}
+
+.g-grid{max-width:1240px;margin:0 auto;padding:0 24px 120px;columns:3 320px;column-gap:20px}
+.g-item{display:block;width:100%;margin:0 0 20px;break-inside:avoid;border-radius:16px;overflow:hidden;background:#eceef4;position:relative}
+.g-item img{width:100%;height:auto;transition:transform .6s var(--ease)}
+.g-item:hover img,.g-item:focus-visible img{transform:scale(1.04)}
+.g-item:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.g-item{opacity:0;transform:translateY(14px);animation:g-in .5s var(--ease) forwards;animation-delay:calc(var(--i,0) * 60ms)}
+@keyframes g-in{to{opacity:1;transform:none}}
+
+/* the lightbox: one photo at a time, arrows and Escape */
+.g-box{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:#0b0e1cf0;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s .3s}
+.g-box.open{opacity:1;visibility:visible;transition:opacity .3s var(--ease)}
+.g-box img{max-width:min(1200px,calc(100vw - 180px));max-height:calc(100vh - 140px);border-radius:12px;object-fit:contain}
+.g-box .g-ctl{position:absolute;width:52px;height:52px;border-radius:50%;background:#ffffff1f;color:#fff;display:flex;align-items:center;justify-content:center;transition:background-color .25s ease,color .25s ease}
+.g-box .g-ctl:hover,.g-box .g-ctl:focus-visible{background:#fff;color:var(--blue)}
+.g-box .g-ctl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g-prev{left:32px;top:50%;translate:0 -50%}
+.g-next{right:32px;top:50%;translate:0 -50%}
+.g-close{right:32px;top:32px}
+.g-count{position:absolute;bottom:28px;left:50%;translate:-50% 0;color:#ffffffb3;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  .g-head{padding:48px 20px 32px}.g-line{font-size:17px}
+  .g-grid{padding:0 16px 80px;column-gap:12px}.g-item{margin-bottom:12px}
+  .g-box img{max-width:calc(100vw - 32px)}
+  .g-prev,.g-next{top:auto;bottom:16px;translate:none}.g-prev{left:16px}.g-next{right:16px}.g-close{right:16px;top:16px}
+}
+@media (prefers-reduced-motion:reduce){.g-item{animation:none;opacity:1;transform:none}.g-item img,.g-box{transition:none}}

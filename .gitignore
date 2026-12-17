@@ -1,0 +1,8 @@
+.DS_Store
+*.mov
+*.bak*
+*.bak-*
+_old/
+node_modules/
+gemini_generated_video_*.mp4
+V4.mp4

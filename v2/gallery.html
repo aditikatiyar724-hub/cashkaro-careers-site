@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | Careers at CashKaro</title>
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <header class="g-top">
+    <a class="logo" href="index.html" aria-label="CashKaro careers home"><img src="assets/cashkaro-logo.png" alt="CashKaro"></a>
+    <a class="g-back" href="index.html#crew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
+  </header>
+
+  <main>
+    <div class="g-head">
+      <h1 class="g-h">Life at <span class="n">CashKaro</span></h1>
+      <p class="g-line">The people behind every rupee of cashback.</p>
+    </div>
+
+    <div class="g-grid" id="grid">
+      <button class="g-item" type="button" style="--i:0"><img src="assets/team-rooftop.jpg" alt="The team together on the office terrace at sunset" width="2400" height="1600" decoding="async"></button>
+      <button class="g-item" type="button" style="--i:1"><img src="assets/pol-play-a.jpg" alt="The sports day team on the field" width="900" height="505" decoding="async"></button>
+      <button class="g-item" type="button" style="--i:2"><img src="assets/pol-hustle-b.jpg" alt="The whole floor together in the office" width="900" height="600" decoding="async"></button>
+      <button class="g-item" type="button" style="--i:3"><img src="assets/pol-celebrate-a.jpg" alt="Colleagues at a festival celebration" width="900" height="600" decoding="async"></button>
+      <button class="g-item" type="button" style="--i:4"><img src="assets/pol-hustle-a.jpg" alt="An award handed over at the town hall" width="900" height="600" decoding="async"></button>
+      <button class="g-item" type="button" style="--i:5"><img src="assets/pol-celebrate-c.jpg" alt="The team dressed up for a celebration" width="900" height="600" decoding="async"></button>
+      <button class="g-item" type="button" style="--i:6"><img src="assets/pol-play-b.jpg" alt="Colleagues at play" width="900" height="600" loading="lazy" decoding="async"></button>
+      <button class="g-item" type="button" style="--i:7"><img src="assets/closing-team.jpg" alt="The CashKaro team together" width="2400" height="1350" loading="lazy" decoding="async"></button>
+      <button class="g-item" type="button" style="--i:8"><img src="assets/pol-celebrate-b.jpg" alt="A team celebration" width="900" height="505" loading="lazy" decoding="async"></button>
+      <button class="g-item" type="button" style="--i:9"><img src="assets/pol-hustle-c.jpg" alt="The team at work" width="900" height="600" loading="lazy" decoding="async"></button>
+      <button class="g-item" type="button" style="--i:10"><img src="assets/pol-play-c.jpg" alt="Colleagues on a team outing" width="900" height="505" loading="lazy" decoding="async"></button>
+    </div>
+  </main>
+
+  <div class="g-box" id="box" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <img id="boxImg" alt="">
+    <button class="g-ctl g-close" type="button" data-go="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="g-ctl g-prev" type="button" data-go="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button class="g-ctl g-next" type="button" data-go="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <p class="g-count" id="boxCount" aria-live="polite"></p>
+  </div>
+
+<script>
+(function(){
+  var items = [].slice.call(document.querySelectorAll(".g-item"));
+  var box = document.getElementById("box"), img = document.getElementById("boxImg"), count = document.getElementById("boxCount");
+  var at = 0, opener = null, x0 = null;
+  function show(i){
+    at = (i + items.length) % items.length;
+    var src = items[at].querySelector("img");
+    img.src = src.getAttribute("src"); img.alt = src.alt;
+    count.textContent = (at + 1) + " / " + items.length;
+  }
+  function open(i){ opener = items[i]; show(i); box.classList.add("open"); document.body.style.overflow = "hidden"; box.querySelector(".g-close").focus(); }
+  function close(){ box.classList.remove("open"); document.body.style.overflow = ""; if (opener) opener.focus(); }
+  items.forEach(function(b, i){ b.addEventListener("click", function(){ open(i); }); });
+  box.addEventListener("click", function(e){
+    var go = e.target.closest("[data-go]");
+    if (go) { go.dataset.go === "close" ? close() : show(at + +go.dataset.go); return; }
+    if (e.target === box) close();
+  });
+  document.addEventListener("keydown", function(e){
+    if (!box.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(at - 1);
+    else if (e.key === "ArrowRight") show(at + 1);
+  });
+  box.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  box.addEventListener("touchend", function(e){
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+  });
+})();
+</script>
+</body>
+</html>

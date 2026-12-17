@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="60" viewBox="0 0 132 60">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9dccb"/>
+      <stop offset=".45" stop-color="#c3c9b0"/>
+      <stop offset="1" stop-color="#a9b394"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#eef0e2" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#eef0e2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="lines" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="3" stroke="#7d896a" stroke-width=".35" opacity=".45"/>
+    </pattern>
+    <clipPath id="c"><rect x="1" y="1" width="130" height="58" rx="2.5"/></clipPath>
+  </defs>
+
+  <!-- paper with fine engraved hatching -->
+  <rect x="1" y="1" width="130" height="58" rx="2.5" fill="url(#paper)"/>
+  <g clip-path="url(#c)">
+    <rect width="132" height="60" fill="url(#lines)"/>
+    <!-- guilloche rosette -->
+    <g fill="none" stroke="#7a8a66" stroke-width=".5" opacity=".55">
+      <ellipse cx="24" cy="30" rx="18" ry="10"/>
+      <ellipse cx="24" cy="30" rx="18" ry="10" transform="rotate(30 24 30)"/>
+      <ellipse cx="24" cy="30" rx="18" ry="10" transform="rotate(60 24 30)"/>
+      <ellipse cx="24" cy="30" rx="18" ry="10" transform="rotate(90 24 30)"/>
+      <ellipse cx="24" cy="30" rx="18" ry="10" transform="rotate(120 24 30)"/>
+      <ellipse cx="24" cy="30" rx="18" ry="10" transform="rotate(150 24 30)"/>
+    </g>
+    <!-- wavy security bands -->
+    <path d="M0 50 Q11 46 22 50 T44 50 T66 50 T88 50 T110 50 T132 50" fill="none" stroke="#6f7f5c" stroke-width=".6" opacity=".6"/>
+    <path d="M0 53 Q11 49 22 53 T44 53 T66 53 T88 53 T110 53 T132 53" fill="none" stroke="#8a6f5c" stroke-width=".5" opacity=".45"/>
+    <path d="M0 9 Q11 5 22 9 T44 9 T66 9 T88 9 T110 9 T132 9" fill="none" stroke="#6f7f5c" stroke-width=".5" opacity=".5"/>
+    <!-- watermark window -->
+    <ellipse cx="24" cy="30" rx="10" ry="12" fill="url(#glow)"/>
+  </g>
+
+  <!-- borders -->
+  <rect x="1" y="1" width="130" height="58" rx="2.5" fill="none" stroke="#7f8b6e" stroke-width="1"/>
+  <rect x="4.5" y="4.5" width="123" height="51" rx="1.5" fill="none" stroke="#6f7b5f" stroke-width=".6" stroke-dasharray="2 1"/>
+
+  <!-- portrait medallion -->
+  <circle cx="80" cy="29" r="14" fill="#b4bd9e" stroke="#6f7b5f" stroke-width=".8"/>
+  <circle cx="80" cy="29" r="11.5" fill="none" stroke="#6f7b5f" stroke-width=".4" stroke-dasharray="1 1"/>
+  <ellipse cx="80" cy="25.5" rx="4.6" ry="5.4" fill="#76826a"/>
+  <path d="M71 40 Q72 32 80 31.5 Q88 32 89 40 Z" fill="#76826a"/>
+  <path d="M77.5 22 Q80 20 82.5 22" fill="none" stroke="#5f6a52" stroke-width=".7"/>
+
+  <!-- windowed security thread -->
+  <rect x="99" y="2" width="3" height="56" fill="#5c8a8f" opacity=".75"/>
+  <g fill="#9fc3c6" opacity=".9">
+    <rect x="99.6" y="8" width="1.8" height="5"/><rect x="99.6" y="22" width="1.8" height="5"/>
+    <rect x="99.6" y="36" width="1.8" height="5"/><rect x="99.6" y="49" width="1.8" height="5"/>
+  </g>
+
+  <!-- denominations and text lines -->
+  <text x="9" y="15" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#55613f">₹500</text>
+  <text x="124" y="53" font-family="Georgia, serif" font-weight="700" font-size="14" fill="#55613f" text-anchor="end">500</text>
+  <g fill="#6f7b5f">
+    <rect x="44" y="9" width="22" height="2" rx="1" opacity=".75"/>
+    <rect x="47" y="13" width="16" height="1.4" rx=".7" opacity=".55"/>
+    <rect x="104" y="10" width="18" height="1.4" rx=".7" opacity=".55"/>
+    <rect x="104" y="14" width="14" height="1.4" rx=".7" opacity=".45"/>
+  </g>
+  <!-- serial number -->
+  <text x="44" y="51" font-family="Courier New, monospace" font-weight="700" font-size="5" fill="#8b3a2e" letter-spacing=".4">8AB 274519</text>
+  <!-- signature -->
+  <path d="M104 31 q3 -3 5 0 t5 0 t4 -1" fill="none" stroke="#3f4a33" stroke-width=".6"/>
+  <!-- emblem -->
+  <g fill="#6f7b5f" opacity=".8">
+    <rect x="114" y="34" width="1.4" height="5"/><rect x="111.6" y="33" width="6.2" height="1.2" rx=".6"/><rect x="112" y="39" width="5.4" height="1" rx=".5"/>
+  </g>
+</svg>

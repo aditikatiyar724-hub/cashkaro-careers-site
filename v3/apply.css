@@ -1,0 +1,170 @@
+/* Application form, under the job description on job.html (2026-12-16; apply.html now forwards there).
+   Fields are soft grey slabs whose label sits inside and floats up as you type;
+   focus turns the slab white with a blue ring. Loaded after jobs.css. */
+:root{--ap-blue:#1731f7;--ap-ink:#0f1424;--ap-soft:#7f7f7f;--ap-mute:#9aa0ad;--ap-field:#f4f5f8;--ap-line:#e6e8ee;--ap-err:#e5484d;--ap-ease:cubic-bezier(.22,1,.36,1)}
+
+.ap-body{left:177.58px;margin-top:96px;width:858.53px;padding-top:72px;border-top:1px solid var(--ap-line);scroll-margin-top:40px}
+.ap-title{margin-bottom:40px;font-weight:800;font-size:44px;line-height:1.2;letter-spacing:-1.76px;color:#000}
+.ap-body:has(.ap-done:not([hidden])) .ap-title{display:none}
+.ap-form{display:flex;flex-direction:column;gap:56px;align-items:flex-start}
+.ap-group{border:0;min-width:0;width:100%;display:flex;flex-direction:column;gap:22px}
+.ap-group legend{padding:0;margin-bottom:22px;font-weight:800;font-size:28px;line-height:1.66;letter-spacing:-1.12px;color:#000}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.span2{grid-column:1/-1}
+
+/* ---------- field ---------- */
+.fld{position:relative;display:block}
+.fld input,.fld textarea{display:block;width:100%;height:68px;padding:28px 22px 10px;border-radius:18px;background:var(--ap-field);border:1.5px solid transparent;
+  font:500 17px/1.4 "Metropolis",system-ui,sans-serif;letter-spacing:-.3px;color:var(--ap-ink);outline:none;resize:none;
+  transition:background-color .3s var(--ap-ease),border-color .3s var(--ap-ease),box-shadow .3s var(--ap-ease)}
+.fld textarea{height:auto;min-height:112px;padding-top:32px;line-height:1.55}
+.fld input:hover,.fld textarea:hover{background:#eef0f4}
+.fld input:focus,.fld textarea:focus{background:#fff;border-color:var(--ap-blue);box-shadow:0 0 0 5px #1731f714}
+.fld>span{position:absolute;left:22px;top:23px;font-weight:500;font-size:17px;line-height:1.3;letter-spacing:-.3px;color:var(--ap-mute);pointer-events:none;
+  transform-origin:0 0;transition:transform .35s var(--ap-ease),color .3s}
+.fld input:focus~span,.fld input:not(:placeholder-shown)~span,
+.fld textarea:focus~span,.fld textarea:not(:placeholder-shown)~span{transform:translateY(-12px) scale(.74);font-weight:600}
+.fld input:focus~span,.fld textarea:focus~span{color:var(--ap-blue)}
+
+/* prefix (+91, ₹) and suffix (LPA): the prefix waits until the label lifts, like a placeholder */
+.fld>b,.fld>i{position:absolute;top:32px;font-weight:600;font-size:17px;line-height:1.4;font-style:normal;color:var(--ap-ink);pointer-events:none;
+  transition:opacity .25s,transform .35s var(--ap-ease)}
+.fld>b{left:22px;opacity:0;transform:translateY(4px)}
+.fld>i{right:22px;font-size:13px;font-weight:700;letter-spacing:.6px;color:var(--ap-mute);top:35px}
+.fld.pre input{padding-left:40px}
+.fld input[name=phone]{padding-left:62px}
+.fld.suf input{padding-right:64px}
+.fld.pre:focus-within>b,.fld.pre:has(input:not(:placeholder-shown))>b{opacity:1;transform:none}
+
+/* error: a red edge and one line under the field */
+.fld>em,.ap-q>em,.drop-err{display:block;max-height:0;overflow:hidden;padding-left:22px;font-style:normal;font-weight:500;font-size:13px;line-height:1.4;color:var(--ap-err);
+  opacity:0;transition:max-height .3s var(--ap-ease),opacity .25s,margin .3s var(--ap-ease)}
+.bad>em,.drop-err.on{max-height:40px;opacity:1;margin-top:8px}
+.fld.bad input,.fld.bad textarea{border-color:var(--ap-err);background:#fff}
+.fld.bad input:focus,.fld.bad textarea:focus{box-shadow:0 0 0 5px #e5484d14}
+.fld.bad>span{color:var(--ap-err)}
+.bad.shake{animation:apShake .4s var(--ap-ease)}
+@keyframes apShake{20%{translate:-6px 0}45%{translate:5px 0}70%{translate:-3px 0}100%{translate:0 0}}
+
+/* ---------- years of experience: a row of chips ---------- */
+.ap-q{display:flex;flex-direction:column;gap:14px;margin-bottom:6px}
+.ap-q-label{font-weight:600;font-size:15px;letter-spacing:-.3px;color:var(--ap-ink)}
+.ap-chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:flex;align-items:center;height:46px;padding:0 24px;border-radius:999px;background:#fff;border:1.5px solid var(--ap-line);
+  font-weight:600;font-size:15px;letter-spacing:-.3px;color:#5e5e5e;white-space:nowrap;
+  transition:background-color .25s,color .25s,border-color .25s,transform .35s var(--ap-ease)}
+.chip:hover span{border-color:#233df966;color:var(--ap-blue)}
+.chip input:checked+span{background:var(--ap-blue);border-color:var(--ap-blue);color:#fff}
+.chip input:focus-visible+span{box-shadow:0 0 0 5px #1731f726}
+.chip:active span{transform:scale(.96)}
+.ap-q.bad .chip span{border-color:#e5484d80}
+.ap-q>em{padding-left:0}
+
+/* ---------- resume ---------- */
+.drop{position:relative;display:flex;align-items:center;gap:20px;padding:30px 28px;border-radius:22px;border:1.5px dashed #c9cedb;background:#fafbfd;cursor:pointer;
+  transition:border-color .3s,background-color .3s,transform .4s var(--ap-ease)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--ap-blue);background:#f3f5ff}
+.drop.over{transform:scale(1.01)}
+.drop:focus-within{box-shadow:0 0 0 5px #1731f714;border-color:var(--ap-blue)}
+.drop.bad{border-color:var(--ap-err);background:#fff8f8}
+.drop-ic,.file-ic{flex:none;width:52px;height:52px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ap-blue);
+  box-shadow:0 8px 20px -10px #1731f759,0 0 0 1px #1731f714;transition:transform .4s var(--ap-ease)}
+.drop:hover .drop-ic,.drop.over .drop-ic{transform:translateY(-3px)}
+.drop-ic svg,.file-ic svg,.file-x svg,.ap-tick svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.drop-txt,.file-txt{display:flex;flex-direction:column;gap:5px;min-width:0}
+.drop-txt strong,.file-txt strong{font-weight:600;font-size:16px;letter-spacing:-.3px;color:var(--ap-ink)}
+.drop-txt u{color:var(--ap-blue);text-decoration:none;border-bottom:1.5px solid #1731f74d}
+.drop-txt small,.file-txt small{font-weight:500;font-size:13.5px;color:var(--ap-mute)}
+.file{display:flex;align-items:center;gap:18px;padding:18px 18px 18px 20px;border-radius:22px;background:var(--ap-field);animation:apIn .5s var(--ap-ease)}
+.file[hidden],.drop[hidden]{display:none}
+.file-txt{flex:1}
+.file-txt strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-x{flex:none;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--ap-soft);cursor:pointer;transition:background-color .25s,color .25s}
+.file-x svg{width:18px;height:18px;stroke-width:2}
+.file-x:hover{background:#fff;color:var(--ap-err)}
+.drop-err{padding-left:0}
+@keyframes apIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- submit + sent ---------- */
+.ap-submit{cursor:pointer;margin-top:-8px}
+.ap-submit[disabled]{pointer-events:none;opacity:.7}
+.ap-done{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:8px 0 40px;animation:apIn .7s var(--ap-ease)}
+.ap-done[hidden],.ap-form[hidden]{display:none}
+.ap-tick{width:72px;height:72px;border-radius:999px;background:var(--ap-blue);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:8px;
+  box-shadow:0 18px 36px -14px #1731f7}
+.ap-tick svg{width:34px;height:34px;stroke-width:2.4;stroke-dasharray:24;stroke-dashoffset:24;animation:apTick .6s var(--ap-ease) .25s forwards}
+@keyframes apTick{to{stroke-dashoffset:0}}
+.ap-done h2{font-weight:800;font-size:44px;line-height:1.2;letter-spacing:-1.76px;color:#000}
+.ap-done p{font-weight:500;font-size:17px;line-height:1.8;letter-spacing:-.4px;color:var(--ap-soft)}
+.ap-done p span{color:var(--ap-ink)}
+.ap-more{position:static;margin-top:14px}
+
+@media (prefers-reduced-motion:reduce){
+  .fld input,.fld textarea,.fld>span,.fld>b,.chip span,.drop,.drop-ic{transition:none}
+  .bad.shake,.file,.ap-done,.ap-tick svg{animation:none}.ap-tick svg{stroke-dashoffset:0}
+}
+
+/* Apply Now beside the description's first heading: right edge lined up with the header art (1340px), jumps to the form */
+.jd-apply-top{position:absolute;left:1162.42px;top:-10px;translate:-100% 0;padding:18px 72px}
+.jd-apply-top svg{right:36px}
+.jd-apply-top:hover span{transform:translateX(-12px)}
+
+/* ---------- Success pop-up (apSuccess in apply.js) ----------
+   A frosted frame round a card: the blue sky with a rocket over the clouds above, the words and OK below.
+   The card springs in, the rocket rumbles, lifts off and leaves the card while confetti bursts. */
+.sx-lock,.sx-lock body{overflow:hidden}
+.sx{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;font-family:"Metropolis",system-ui,sans-serif}
+.sx-scrim{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0%,#dbe7ffcc,#bcd3ffcc);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;transition:opacity .45s ease}
+.sx.on .sx-scrim{opacity:1}
+.sx-frame{position:relative;width:440px;max-width:calc(100vw - 32px);padding:14px;border-radius:44px;background:#ffffff73;box-shadow:0 40px 80px -30px #1731f75c,inset 0 0 0 1px #ffffffa6;
+  opacity:0;transform:translateY(40px) scale(.9);transition:opacity .4s ease,transform .7s cubic-bezier(.34,1.56,.64,1)}
+.sx.on .sx-frame{opacity:1;transform:none}
+.sx.out .sx-frame{opacity:0;transform:translateY(16px) scale(.96);transition:opacity .3s ease,transform .35s ease}
+.sx-card{position:relative;border-radius:32px;background:#fff}
+.sx-sky{position:relative;height:240px;border-radius:32px 32px 0 0;overflow:hidden;background:linear-gradient(180deg,#2a55ff,#3d78ff)}
+.sx-scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sx-stars circle{animation:sxTwinkle 2.4s ease-in-out infinite}
+.sx-stars circle:nth-child(2n){animation-delay:-1.2s}
+.sx-stars circle:nth-child(3n){animation-delay:-.6s}
+@keyframes sxTwinkle{50%{opacity:.35}}
+.sx-cloud{transform-box:view-box;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.sx.launch .sx-c2{transform:scale(1.04) translateY(-4px)}
+.sx.launch .sx-c3{transform:scale(1.06) translateY(-6px)}
+.sx-trail{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .9s cubic-bezier(.22,1,.36,1) .35s,opacity .6s ease}
+.sx.on .sx-trail{transform:scaleY(1)}
+.sx.launch .sx-trail{transform:scaleY(1.6) translateY(-40px);opacity:0;transition:transform .9s cubic-bezier(.55,0,.8,.3),opacity .9s ease .2s}
+
+/* the rocket sits over the sky but outside its clip, so it can leave the card */
+.sx-rocket{position:absolute;left:50%;top:34px;width:76px;margin-left:-38px;z-index:2;pointer-events:none;
+  opacity:0;transform:translateY(60px);transition:opacity .5s ease .25s,transform .9s cubic-bezier(.22,1,.36,1) .25s}
+.sx-rocket svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px #0a1a8a40)}
+.sx.on .sx-rocket{opacity:1;transform:none}
+.sx.on:not(.launch) .sx-rocket svg{animation:sxRumble .12s linear .9s infinite}
+@keyframes sxRumble{0%,100%{transform:translate(0,0)}25%{transform:translate(-1px,1px)}50%{transform:translate(1px,0)}75%{transform:translate(0,-1px)}}
+.sx.launch .sx-rocket{transform:translateY(-120vh);transition:transform 1.25s cubic-bezier(.55,0,.75,.2)}
+.sx-flame{transform-box:fill-box;transform-origin:50% 0;animation:sxFlame .14s ease-in-out infinite alternate}
+.sx.launch .sx-flame{animation-duration:.08s;transform:scaleY(1.8)}
+@keyframes sxFlame{from{transform:scaleY(.8);opacity:.85}to{transform:scaleY(1.25);opacity:1}}
+
+.sx-body{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 40px 34px}
+.sx-body h2{font-weight:800;font-size:32px;line-height:1.2;letter-spacing:-1.1px;color:#111}
+.sx-body p{margin-top:12px;font-weight:500;font-size:15.5px;line-height:1.6;letter-spacing:-.3px;color:#8a8f9c}
+.sx-body p b{font-weight:600;color:#0f1424;overflow-wrap:anywhere}
+.sx-body>*{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.sx.on .sx-body>*{opacity:1;transform:none}
+.sx.on .sx-body h2{transition-delay:.45s}.sx.on .sx-body p{transition-delay:.55s}.sx.on .sx-body .sx-ok{transition-delay:.65s}
+.sx-ok{margin-top:26px;width:100%;height:56px;border-radius:999px;background:#1731f7;color:#fff;font:700 17px/1 "Metropolis",system-ui,sans-serif;cursor:pointer;
+  box-shadow:0 14px 28px -14px #1731f7;transition:background-color .25s,transform .2s,opacity .5s ease,box-shadow .25s}
+.sx-ok:hover{background:#0a22ff;box-shadow:0 18px 32px -14px #1731f7}
+.sx-ok:active{transform:scale(.97)}
+.sx-ok:focus-visible{outline:none;box-shadow:0 0 0 5px #1731f740}
+.sx-confetti{position:fixed;inset:0;width:100vw;height:100vh;z-index:1001;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .sx *,.sx-scrim,.sx-frame{transition:none!important;animation:none!important}
+  .sx.launch .sx-rocket{transform:none;opacity:1}
+}
