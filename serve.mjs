@@ -6,7 +6,8 @@ http.createServer((req, res) => {
   const f = path.join(root, p); if (!f.startsWith(root) || !fs.existsSync(f)) { res.writeHead(404).end(); return; }
   const size = fs.statSync(f).size, type = types[path.extname(f)] || "application/octet-stream";
   const r = req.headers.range;
-  if (r) { const [s, e] = r.replace("bytes=", "").split("-"); const start = +s, end = e ? +e : size - 1;
+  if (r) { const [s, e] = r.replace("bytes=", "").split("-"); const start = +s, end = Math.min(e ? +e : size - 1, size - 1);
+    if (!(start <= end)) { res.writeHead(416, {"Content-Range":`bytes */${size}`}).end(); return; }
     res.writeHead(206, {"Content-Type":type,"Content-Range":`bytes ${start}-${end}/${size}`,"Accept-Ranges":"bytes","Content-Length":end-start+1});
     fs.createReadStream(f, {start, end}).pipe(res); }
   else { res.writeHead(200, {"Cache-Control":"no-store","Content-Type":type,"Content-Length":size,"Accept-Ranges":"bytes"}); fs.createReadStream(f).pipe(res); }

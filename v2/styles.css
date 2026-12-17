@@ -43,9 +43,9 @@ button,input{font:inherit;border:0;background:none;outline:none}
 .eyebrow{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 14px;border-radius:999px;background:#f1f4ff;border:1px solid #1631ff1f;overflow:hidden;
   font-weight:600;font-size:14px;letter-spacing:.28px;color:#1631ff;line-height:normal;white-space:nowrap}
 .eyebrow img{width:6px;height:6px}
-.h88{font-weight:700;font-size:88px;line-height:1;letter-spacing:-3.52px;color:#0f1424;text-align:center;white-space:nowrap}
-.h44{font-weight:700;font-size:44px;line-height:1;letter-spacing:-1.76px;color:#fff;text-align:center;white-space:nowrap}
-.sec-sub{font-weight:400;font-size:18px;line-height:1.6;color:#5b6475;text-align:center;white-space:nowrap}
+.h88{font-weight:700;font-size:70.4px;line-height:1.05;letter-spacing:-2.82px;color:#0f1424;text-align:center;white-space:nowrap}
+.h44{font-weight:700;font-size:70.4px;line-height:1.05;letter-spacing:-2.82px;color:#fff;text-align:center;white-space:nowrap}
+.sec-sub{font-weight:400;font-size:17.6px;line-height:1.6;color:#5b6475;text-align:center;white-space:nowrap}
 .sec-sub.white{color:#fff}
 
 /* ---------- HERO ---------- */
@@ -64,11 +64,11 @@ button,input{font:inherit;border:0;background:none;outline:none}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* Banknotes falling outside the first video's window, like paper: slow, swaying,
-   turning over. The layer is masked to the window panes (assets/window-mask.png,
+   turning over. The layer is masked to the window panes (assets/window-mask.webp,
    sampled from every frame of hero.mp4), so the frame bars, the man and the moon
    stay in front of them. Transform-only, paused while the hero is off screen. */
 .note-sky{position:absolute;inset:0;pointer-events:none;
-  -webkit-mask:url(assets/window-mask.png) 0 0/100% 100% no-repeat;mask:url(assets/window-mask.png) 0 0/100% 100% no-repeat}
+  -webkit-mask:url(assets/window-mask.webp) 0 0/100% 100% no-repeat;mask:url(assets/window-mask.webp) 0 0/100% 100% no-repeat}
 .note{position:absolute;left:var(--x);top:0;width:var(--w);perspective:220px;
   animation:noteFall var(--fall) linear var(--d) infinite}
 .note i{display:block;animation:noteSway var(--sway) ease-in-out var(--d) infinite alternate}
@@ -118,7 +118,7 @@ button,input{font:inherit;border:0;background:none;outline:none}
 
 .hero{left:68px;top:251px;width:723px;display:flex;flex-direction:column;gap:28px;align-items:flex-start}
 .hero-title{font-weight:700;font-size:70.4px;line-height:normal;letter-spacing:-1.41px;color:#fff;text-shadow:0 0 44px #000000a8;width:auto;white-space:nowrap}
-.hero-sub{font-weight:500;font-size:21px;line-height:1.22;color:#fff;text-shadow:0 0 44px #00000040;white-space:nowrap}
+.hero-sub{font-weight:500;font-size:17.6px;line-height:1.22;color:#fff;text-shadow:0 0 44px #00000040;white-space:nowrap}
 
 /* ---------- JOBS ---------- */
 .jobs-band{left:0;top:923px;width:1440px;height:711px;background:#000;overflow:hidden;border-radius:0 0 44px 44px}
@@ -432,7 +432,7 @@ button,input{font:inherit;border:0;background:none;outline:none}
   background:url("data:image/svg+xml;utf8,<svg viewBox='0 0 1442 857.25' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-6.4307e-13 67.783 -114.02 -1.3655e-12 721 179.43)'><stop stop-color='rgba(255,255,255,0)' offset='0'/><stop stop-color='rgba(255,255,255,0.20377)' offset='0.67507'/><stop stop-color='rgba(255,255,255,0.60188)' offset='0.83719'/><stop stop-color='rgba(255,255,255,1)' offset='1'/></radialGradient></defs></svg>") 0 0/100% 100%}
 .journey-fade{left:0;top:3202.883px;width:1440px;height:358.527px;background:linear-gradient(180deg,#fff 0%,#fff0 95.217%)}
 .journey{left:248px;top:3307.41px;width:944px;display:flex;flex-direction:column;gap:32px;align-items:center}
-.journey-sub{font-weight:600;font-size:20px;line-height:1.6;color:#5b6475;text-align:center;white-space:nowrap}
+.journey-sub{font-weight:400;font-size:17.6px;line-height:1.6;color:#5b6475;text-align:center;white-space:nowrap}
 
 a,button{cursor:pointer}
 
@@ -509,7 +509,7 @@ a,button{cursor:pointer}
 .hc.is-leaving{opacity:0;translate:-70px 0;transition:opacity .45s ease,translate .6s cubic-bezier(.55,0,.75,.4)}
 .hc-2{width:1000px}
 .hc-2 .hero-title{width:auto;white-space:nowrap}
-.hc-2 .hero-sub{font-size:18.2px}
+.hc-2 .hero-sub{font-size:17.6px}
 @media (prefers-reduced-motion:reduce){.hc,.hc.is-leaving{transition:opacity .3s ease;translate:0 0}}
 
 /* Search icon before the placeholder, in the placeholder's grey. */
@@ -779,7 +779,7 @@ a,button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.crew-all,.crew-all-arrow,.crew-all-arrow svg{transition:none}.crew-all .t-short{animation:none}}
 
 /* First video is V4 (hero-v4.mp4); the notes use its window mask */
-.note-sky{-webkit-mask-image:url(assets/window-mask-v4.png);mask-image:url(assets/window-mask-v4.png)}
+.note-sky{-webkit-mask-image:url(assets/window-mask-v4.webp);mask-image:url(assets/window-mask-v4.webp)}
 
 
 /* ===== Testimonials: V3's design and motion (ported 2026-12-17) ===== */
@@ -847,7 +847,7 @@ a,button{cursor:pointer}
 /* Our team heading: 63px (the 84px reference less 25%) / 800 / -.04em over the 18px line,
    12px between them (the visible gap 20% tighter); the block sits centred in the 236px above the cards */
 .team-header{top:66px;gap:12px}
-.team-header .h44{font-size:63px;font-weight:800;line-height:1.02;letter-spacing:-.04em}
+.team-header .h44{font-size:70.4px;font-weight:700;line-height:1.05;letter-spacing:-2.82px}
 
 /* Our team: the other testimonials stand BEHIND the open one in layers, each a little smaller
    and peeking out further to its side (was: narrow photo strips beside it) */
@@ -1003,8 +1003,8 @@ a,button{cursor:pointer}
    reel.js draws the ribbons; the edges sink into a progressive blur. */
 .crew{left:0;top:0;width:1440px;height:1140px;padding-top:96px;background:#fff;border-radius:0;overflow:hidden;
   --c-ink:#0f1424;--c-grey:#7a7f8c}
-.crew .crew-h{margin-top:0;font-weight:700;font-size:88px;line-height:1.05;letter-spacing:-3.52px}
-.crew .crew-line{margin-top:24px;font-weight:400;font-size:22px;line-height:1.6}
+.crew .crew-h{margin-top:0;font-weight:700;font-size:70.4px;line-height:1.05;letter-spacing:-2.82px}
+.crew .crew-line{margin-top:24px;font-weight:400;font-size:17.6px;line-height:1.6}
 .crew-h,.crew-line,.crew-nav{position:relative;z-index:3}
 .reel{position:relative;z-index:1;margin-top:20px;width:1440px;height:640px}
 .reel>*{position:absolute;inset:0;width:100%;height:100%}
@@ -1075,7 +1075,7 @@ a,button{cursor:pointer}
    reel.js moves the photos along the ribbons, then draws the ribbons back. --fh is one
    screen in canvas px (the page is zoomed by --s). Everything under the section in
    .events, the footer and the page move down by --crew-x, the height it gained. */
-.page{--fh:calc(100vh / var(--s,1));--pin-d:1500px;--crew-x:calc(var(--fh) + var(--pin-d) - 1140px);
+.page{--fh:calc(100vh / var(--s,1));--pin-d:2300px;--crew-x:calc(var(--fh) + var(--pin-d) - 1140px);
   height:calc(8205px + var(--grow) + var(--foot-h) + var(--crew-x))}
 .events{height:calc(4060px + var(--crew-x))}
 .footer{top:calc(8205px + var(--grow) + var(--crew-x))}
@@ -1129,3 +1129,37 @@ a,button{cursor:pointer}
    section reaches past its box, so the clip goes. The tiles' art keeps its own clip inside .vtile. */
 .values{overflow:visible}
 .vitem{backface-visibility:hidden}
+
+/* The fan: once the reel has finished, five landscape photos open out on their own (not on scroll) and
+   then turn every second, coverflow style. reel.js adds .in when the ribbons have drawn back and moves
+   each card between five slots (--sx, --ss, --sz, --g): big and in colour in the middle, smaller, further
+   back and black and white toward the sides, 80% of each tucked behind the one in front. Every card is
+   solid (no photo is ever seen through another). */
+.fan{position:absolute;left:0;top:0;width:1440px;height:100%;z-index:2;pointer-events:none;--fy:478px}
+.fan.in{pointer-events:auto}
+.fan-c{position:absolute;left:720px;top:var(--fy);margin:0;width:450px;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#eceef4;
+  box-shadow:0 24px 50px -18px rgba(15,20,36,.35),0 6px 14px -6px rgba(15,20,36,.18);z-index:var(--sz,1);
+  transform:translate(-50%,-50%) translateX(var(--sx,0px)) scale(var(--ss,1));
+  transition:transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s);will-change:transform}
+.fan-c img{width:100%;height:100%;object-fit:cover;filter:grayscale(var(--g,1));transition:filter .6s ease}
+.fan:not(.in) .fan-c{opacity:0;transform:translate(-50%,-50%) scale(.6);transition:transform .35s ease,opacity 0s linear .35s}
+.fan.in .fan-c{opacity:1}
+.fan-open{position:absolute;left:calc(720px + 225px + 70px);top:calc(var(--fy) + 120px);width:52px;height:52px;border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;color:#0f1424;box-shadow:0 8px 20px -6px rgba(15,20,36,.25);z-index:9;
+  opacity:0;scale:.6;transition:opacity .3s ease,scale .4s cubic-bezier(.34,1.56,.64,1)}
+.fan.in .fan-open{opacity:1;scale:1;transition-delay:.45s}
+.fan-open svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fan-open:hover{scale:1.08}
+.fan-open:focus-visible{outline:2px solid #1631ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.fan-c,.fan-c img,.fan-open{transition:none!important}}
+
+/* "Different minds, one big team." (../minds.css) sits under the gallery (the pinned crew) in .events;
+   everything below it moves down by its height, --minds-h, on top of --crew-x (2026-12-17) */
+.page{--minds-h:1400px;height:calc(8205px + var(--grow) + var(--foot-h) + var(--crew-x) + var(--minds-h))}
+.events{height:calc(4060px + var(--crew-x) + var(--minds-h))}
+.footer{top:calc(8205px + var(--grow) + var(--crew-x) + var(--minds-h))}
+.minds{top:calc(1175px + var(--crew-x))}
+.values{top:calc(1175px + var(--crew-x) + var(--minds-h))}
+.team{top:calc(2197px + var(--crew-x) + var(--minds-h))}
+.journey-img,.journey-fade{top:calc(3202.883px + var(--crew-x) + var(--minds-h))}
+.journey{top:calc(3307.41px + var(--crew-x) + var(--minds-h))}

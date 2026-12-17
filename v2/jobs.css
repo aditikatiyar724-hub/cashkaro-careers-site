@@ -130,3 +130,9 @@
 .jd-bar.stuck::before,.jd-bar.stuck::after{opacity:1}
 .jd-main{flex:none;width:858.53px;display:flex;flex-direction:column}
 .jd-page .ap-body{margin-top:96px;width:100%;scroll-margin-top:150px}
+/* A small Apply Now level with "About the role:", on the copy's right edge; it glides down to the form (apply.js) */
+.jd-page .jd-body{position:relative}
+.jd-page .jd-apply-top{position:absolute;left:auto;right:0;top:-1px;translate:none;padding:12px 30px;font-size:16px;line-height:1.5}
+.jd-page .jd-apply-top::before{background:radial-gradient(150px 40px at 80px 40px,#1631f9 0%,#2f47fb 25%,#485efc 50%,#6174fe 75%,#7b8aff 100%)}
+.jd-page .jd-apply-top svg{right:14px;width:16px;height:16px;margin-top:-8px}
+.jd-page .jd-apply-top:hover span{transform:translateX(-9px)}

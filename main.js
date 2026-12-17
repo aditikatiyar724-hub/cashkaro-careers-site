@@ -198,7 +198,7 @@ const brands = [
   ["Agoda", "0e18cf8639e4b0b2"], ["Amazon", "5e89a547bce5ec42"], ["Flipkart", "ec3220d9529a8293"], ["Libas", "9cbf5ea328ba93d7"],
 ];
 const brandSet = (hidden) => `<div class="brand-set"${hidden ? ' aria-hidden="true"' : ""}>${brands
-  .map(([n, f]) => `<div class="brand"><img src="assets/${f}.png" alt="${hidden ? "" : n}"></div>`).join("")}</div>`;
+  .map(([n, f]) => `<div class="brand"><img src="assets/${f}.webp" alt="${hidden ? "" : n}"></div>`).join("")}</div>`;
 document.getElementById("brands").innerHTML = `<div class="brand-track">${brandSet(false)}${brandSet(true)}</div>`;
 
 // ---------- Our Story taped cards ----------
@@ -227,7 +227,7 @@ document.getElementById("storyCards").innerHTML = story.map((c) => `
       <i style="--x:-2%;--y:104%;--s:84px;--c:#ef8045"></i>
     </div>
     <article class="tcard" style="rotate:${c.rot}deg">
-      <div class="tphoto"><img src="assets/${c.img}.png" alt=""></div>
+      <div class="tphoto"><img src="assets/${c.img}.webp" alt=""></div>
       <div class="tpanel" style="background:${c.panel}">
         <div class="tspace"></div>
         <h3 class="ttitle">${c.title}</h3>
@@ -250,7 +250,7 @@ const team = [
 ];
 const teamCard = (t, clone) => `
   <article class="tm"${clone ? ' aria-hidden="true"' : ""}>
-    <div class="tm-photo"><img style="width:${t.size}px;height:${t.size}px;top:${t.top}px" src="assets/${t.img}.png" alt="${clone ? "" : t.name}"></div>
+    <div class="tm-photo"><img style="width:${t.size}px;height:${t.size}px;top:${t.top}px" src="assets/${t.img}.webp" alt="${clone ? "" : t.name}"></div>
     <div class="tm-text">
       <div class="tm-head">
         <p class="tm-name">${t.name}</p>
@@ -281,7 +281,7 @@ const teamCard = (t, clone) => `
         <p class="ts-quote"><span class="ts-qmark" aria-hidden="true">&ldquo;</span>${t.quote.replace(/"$/, "")}</p>
         <p class="ts-role">${t.role}</p>
       </div></div>
-      <div class="ts-photo"><img src="assets/${t.img}.png" alt="" draggable="false"></div>`;
+      <div class="ts-photo"><img src="assets/${t.img}.webp" alt="" draggable="false"></div>`;
     el.addEventListener("click", () => { if (moved) return; const d = off(k); if (d) go(cur + d); });
     stage.appendChild(el);
     return el;

@@ -194,6 +194,7 @@ window.__appear = 1;
     t = letters(document.querySelector(".jd-cat"), 0.2, 0.02);
     t = letters(document.querySelector(".jd-title"), Math.max(t, 0.3), 0.018);
     document.querySelectorAll(".jd-meta p").forEach((p) => { t = letters(p, t + 0.03, 0.016); });
+    tagIn(document.querySelector(".jd-apply-top"), 0.3);
     tagIn(document.querySelector(".jd-meta img"), t - 0.1);
     tagIn(document.querySelector(".jd-exp"), t);
   }

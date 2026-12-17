@@ -5,7 +5,8 @@
 // gradient and a sheen. The section is pinned (.crew-pin) and works on scroll: the
 // photos run along the ribbons (the two in opposite directions) only as the page
 // scrolls, and over the last part of the hold the ribbons draw back to the sides
-// with swallowtail ends; scrolling up plays it backwards. Idle when nothing moves.
+// with swallowtail ends; then a fan of five landscape photos opens in their place on
+// its own and turns every second (.fan); scrolling up plays it backwards. Idle when nothing moves.
 (() => {
   const stage = document.querySelector(".reel");
   if (!stage) return;
@@ -223,11 +224,35 @@
   const showAmount = (p) => {
     const rc = stage.getBoundingClientRect(), vh = innerHeight;
     const inn = smooth((vh - rc.top) / (vh * 0.6));          // grow in as the stage arrives
-    const out = smooth((p - 0.78) / 0.2);                    // draw back over the last part of the hold
+    const out = smooth((p - 0.5) / 0.16);                    // draw back from half way through the hold
     return inn * (1 - out);
   };
 
   let glowAt = -1, show = 0, shown = 0, last = 0, travel = 0, raf = 0, visible = false;
+
+  // ---- the fan: five slots, the cards turn through them every second while it is open ----
+  const fan = stage.closest(".crew-pin").querySelector(".fan");
+  const cards = fan ? [...fan.querySelectorAll(".fan-c")] : [];
+  // slot -2..2: x offset, scale (of a 450px card), stacking, greyscale; 80% of each card behind the one in front
+  const SLOTS = { "-2": [-212, 0.6, 1, 1], "-1": [-123, 0.756, 2, 1], "0": [0, 1, 3, 0], "1": [123, 0.756, 2, 1], "2": [212, 0.6, 1, 1] };
+  let turn = 0, timer = 0, fanOpen = false;
+  const place = (entering) => cards.forEach((el, i) => {
+    let slot = ((i - turn) % 5 + 5) % 5 - 2;                 // -2..2
+    const [x, sc, z, g] = SLOTS[slot];
+    el.style.setProperty("--sx", x + "px"); el.style.setProperty("--ss", sc);
+    el.style.setProperty("--sz", z); el.style.setProperty("--g", g);
+    el.style.setProperty("--d", entering ? Math.abs(slot) * 0.12 + "s" : "0s");   // the sides open out a beat after the middle
+  });
+  const fanShow = (on) => {
+    if (!fan || on === fanOpen) return;
+    fanOpen = on;
+    clearInterval(timer);
+    if (on) {
+      place(true);
+      fan.classList.add("in");
+      if (!still) timer = setInterval(() => { if (visible && !document.hidden) { turn++; place(false); } }, 1000);
+    } else fan.classList.remove("in");
+  };
   const frame = (now) => {
     raf = 0;
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
@@ -238,10 +263,12 @@
     shown += (show - shown) * ease;
     const f = Math.abs(shown - show) < 0.001 ? show : shown;
     // the photos move only with the scroll, eased so a wheel step glides
-    const goal = Math.min(1, Math.max(-0.5, p)) * TRAVEL;
+    const goal = Math.min(1, Math.max(-0.5, p / 0.66)) * TRAVEL;
     travel += (goal - travel) * ease;
     if (Math.abs(goal - travel) < 0.05) travel = goal;
     RIBBONS.forEach((r) => { r.offset = Math.sign(r.speed) * travel; });
+    // once the ribbons have drawn back, the fan opens on its own (and closes on the way back up)
+    fanShow(p > 0.66);
     const settling = Math.abs(goal - travel) > 0.05 || Math.abs(show - shown) > 0.001;
     ctx.clearRect(0, 0, cv.width, cv.height);
     RIBBONS.forEach((r) => {

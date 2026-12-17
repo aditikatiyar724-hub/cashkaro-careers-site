@@ -64,11 +64,11 @@ button,input{font:inherit;border:0;background:none;outline:none}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* Banknotes falling outside the first video's window, like paper: slow, swaying,
-   turning over. The layer is masked to the window panes (assets/window-mask.png,
+   turning over. The layer is masked to the window panes (assets/window-mask.webp,
    sampled from every frame of hero.mp4), so the frame bars, the man and the moon
    stay in front of them. Transform-only, paused while the hero is off screen. */
 .note-sky{position:absolute;inset:0;pointer-events:none;
-  -webkit-mask:url(assets/window-mask.png) 0 0/100% 100% no-repeat;mask:url(assets/window-mask.png) 0 0/100% 100% no-repeat}
+  -webkit-mask:url(assets/window-mask.webp) 0 0/100% 100% no-repeat;mask:url(assets/window-mask.webp) 0 0/100% 100% no-repeat}
 .note{position:absolute;left:var(--x);top:0;width:var(--w);perspective:220px;
   animation:noteFall var(--fall) linear var(--d) infinite}
 .note i{display:block;animation:noteSway var(--sway) ease-in-out var(--d) infinite alternate}
@@ -611,7 +611,7 @@ a,button{cursor:pointer}
 #positions .job-wrap{cursor:pointer}
 
 /* Normal version: the first hero video is NV (hero-nv.mp4); the notes use its own window mask */
-.note-sky{-webkit-mask-image:url(assets/window-mask-nv.png);mask-image:url(assets/window-mask-nv.png)}
+.note-sky{-webkit-mask-image:url(assets/window-mask-nv.webp);mask-image:url(assets/window-mask-nv.webp)}
 
 /* Office video (slide 2): no brown hard-light patches; a clean warm grade and a neutral shade
    behind the words instead. The Christmas video keeps its brown tint. */
@@ -625,7 +625,7 @@ a,button{cursor:pointer}
 .hero-slide.is-office-slide .hero-video{filter:contrast(1.06) saturate(1.05)}
 
 /* First video is V4 (hero-v4.mp4); the notes use its window mask */
-.note-sky{-webkit-mask-image:url(assets/window-mask-v4.png);mask-image:url(assets/window-mask-v4.png)}
+.note-sky{-webkit-mask-image:url(assets/window-mask-v4.webp);mask-image:url(assets/window-mask-v4.webp)}
 /* Office slide, take 2: no wash over the picture (it read as haze). The warmth is graded into
    the video itself; only a gradient on the left, behind the words, darkens anything. */
 .hero-grade{background:linear-gradient(90deg,rgba(8,6,4,.5) 0%,rgba(8,6,4,.32) 35%,rgba(8,6,4,0) 62%)}
@@ -970,3 +970,14 @@ a,button{cursor:pointer}
 .hero-bg.is-v3 .hero-tint{background:linear-gradient(115deg,#ffb36a 0%,#ffd9a8 45%,#fff3e0 100%);mix-blend-mode:soft-light;opacity:.22}
 .hero-bg.is-v3 .hero-vignette{background:linear-gradient(90deg,rgba(6,9,22,.55) 0%,rgba(6,9,22,.42) 40%,rgba(6,9,22,.12) 70%,rgba(6,9,22,0) 100%),
   linear-gradient(180deg,rgba(6,9,22,.3) 0%,rgba(6,9,22,0) 25%),rgba(6,9,22,.35);mix-blend-mode:normal;opacity:1}
+
+/* "Different minds, one big team." (minds.css) sits under the photo section at 1175px in .events;
+   everything below it moves down by its height, --minds-h (2026-12-17) */
+.page{--minds-h:1400px;height:calc(8577px + var(--minds-h))}
+.events{height:calc(4060px + var(--minds-h))}
+.footer{top:calc(8205px + var(--minds-h))}
+.minds{top:1175px}
+.values{top:calc(1175px + var(--minds-h))}
+.team{top:calc(2197px + var(--minds-h))}
+.journey-img,.journey-fade{top:calc(3202.883px + var(--minds-h))}
+.journey{top:calc(3267.41px + var(--minds-h))}
