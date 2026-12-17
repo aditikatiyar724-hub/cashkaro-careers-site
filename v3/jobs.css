@@ -23,6 +23,11 @@
 /* list header: title + search */
 .sub-head{left:166.15px;top:187.96px;width:743px;display:flex;flex-direction:column;gap:32px;align-items:flex-start}
 .sub-title{font-weight:700;font-size:66px;line-height:normal;letter-spacing:-1.32px;color:#fff;white-space:nowrap}
+/* job list: header 30% shorter (449.965 → 315), title and search centred on the page */
+.sub-hero.jl-hero{height:315px}
+.jl-hero .sub-head{left:0;right:0;width:auto;top:96px;align-items:center;text-align:center;pointer-events:none}
+.jl-hero .sub-head>*{pointer-events:auto}
+.jl-hero .search{zoom:.7}
 
 /* ---------- list: team pills + grid ---------- */
 .pills{left:166.15px;margin-top:48.7px;display:flex;flex-wrap:wrap;gap:14px;width:1108px}
@@ -93,3 +98,41 @@
 
 /* 2026-12-16: the new footer on the roles pages: no photo above it, so no title block and a solid black ground */
 .page.sub>.footer{height:auto;background:#000}
+
+/* 2026-12-17: job description v2 (Figma Career-page 1113:9088). No blue header: the page starts on a
+   pale blue wash, Back at the top left, and the role sits on a blue card beside the copy. */
+/* overflow clip, not hidden: hidden makes the page a scroll box and the sticky bar and card stop sticking */
+.page.sub.jd-page{overflow:clip;background:linear-gradient(180deg,#cef 0,#fff 823px) no-repeat,#fff}
+.jd-layout{display:flex;gap:32px;align-items:flex-start;width:1277.53px;margin:16px auto 0}
+.jd-card{position:sticky;top:152px;z-index:6;flex:none;width:387px;height:462px;border-radius:24px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#0099da -13.04%,#1731f7 100%)}
+.jd-card>*{position:absolute}
+.jd-card .sub-pattern{top:-61px;left:-245px}
+.jd-page .jd-head{left:20.91px;top:45.95px;width:auto;gap:13px}
+.jd-page .jd-cat,.jd-page .jd-meta p,.jd-exp{font-weight:700;font-size:14px;line-height:1.66;letter-spacing:1.68px;text-transform:uppercase;color:#fff;opacity:.5;white-space:nowrap}
+.jd-page .jd-title{width:328.285px;font-size:40px;line-height:1.12;letter-spacing:-1.6px;white-space:normal}
+.jd-page .jd-meta{width:220px}
+.jd-page .jd-meta img{width:2px;height:16px;margin:-1px 0;opacity:.5}
+.jd-exp{left:20.91px;top:368.14px;width:328.285px}
+.jd-page .jd-body{left:auto;margin-top:0;flex:none;width:858.53px;gap:16px}
+.jd-page .jd-visual{left:auto;right:-14px;top:198px;width:230px;height:200px}
+.jd-page .jd-visual img,.jd-page .jd-visual img.jdv-pen,.jd-page .jd-visual img.jdv-server,.jd-page .jd-visual img.jdv-laptop,.jd-page .jd-visual img.jdv-compass{max-width:190px;max-height:160px}
+
+/* 2026-12-17: the top bar. Back on the left and Apply Now on the right stay at the top of the screen,
+   on the edges of the card and the copy; once the page moves, a layered blur gathers under them so the
+   copy goes soft and then out of sight as it scrolls up. The card stays put beside the copy. */
+.page.sub>.jd-bar{position:sticky;top:0;z-index:5;height:136px;display:flex;align-items:center;justify-content:space-between;padding:38px 81.47px 0 81.23px}
+.jd-bar .back{position:relative;left:auto;top:auto}
+.jd-bar::before,.jd-bar::after{content:"";position:absolute;left:0;right:0;top:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s var(--appear)}
+.jd-bar::before{height:180px;background:linear-gradient(180deg,rgba(255,255,255,.92) 0,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 100%);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask:linear-gradient(180deg,#000 62%,transparent);mask:linear-gradient(180deg,#000 62%,transparent)}
+.jd-bar::after{top:120px;height:90px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask:linear-gradient(180deg,transparent,#000 35%,transparent);mask:linear-gradient(180deg,transparent,#000 35%,transparent)}
+.jd-bar.stuck::before,.jd-bar.stuck::after{opacity:1}
+.jd-main{flex:none;width:858.53px;display:flex;flex-direction:column}
+.jd-page .ap-body{margin-top:96px;width:100%;scroll-margin-top:150px}
+/* A small Apply Now level with "About the role:", on the copy's right edge; it glides down to the form (apply.js) */
+.jd-page .jd-body{position:relative}
+.jd-page .jd-apply-top{position:absolute;left:auto;right:0;top:-1px;translate:none;padding:12px 30px;font-size:16px;line-height:1.5}
+.jd-page .jd-apply-top::before{background:radial-gradient(150px 40px at 80px 40px,#1631f9 0%,#2f47fb 25%,#485efc 50%,#6174fe 75%,#7b8aff 100%)}
+.jd-page .jd-apply-top svg{right:14px;width:16px;height:16px;margin-top:-8px}
+.jd-page .jd-apply-top:hover span{transform:translateX(-9px)}

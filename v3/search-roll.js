@@ -1,7 +1,7 @@
 // ---------- Search bar hint: "Search" stays, the role rolls in beneath it ----------
 (() => {
   const ROLES = ["product designer", "developer", "engineer", "marketing analyst", "data scientist", "content writer"];
-  const HOLD = 1400;
+  const HOLD = 2200;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fields = [...document.querySelectorAll(".search-field")];
   if (!fields.length) return;
@@ -31,7 +31,7 @@
       next.getBoundingClientRect(); // commit the start position before it rolls in
       next.className = "is-on";
       old.className = "is-off";
-      setTimeout(() => old.remove(), still ? 300 : 450);
+      setTimeout(() => old.remove(), still ? 300 : 700);
     });
   }, HOLD);
 })();

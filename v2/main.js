@@ -595,7 +595,7 @@ if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
   const values = document.querySelector(".values");
   if (values && "IntersectionObserver" in window) {
     const head = [...values.querySelectorAll(".values-header > *")];
-    const vcards = [...values.querySelectorAll(".vrow > .vitem")];
+    const vcards = [...values.querySelectorAll(".bento > .vcard")];
     head.forEach((el) => el.classList.add("rv"));
     vcards.forEach((el) => el.classList.add("vrv"));
     const vio = new IntersectionObserver((entries) => {
@@ -605,9 +605,29 @@ if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
         vio.unobserve(e.target);
       });
     }, { rootMargin: "0px 0px -12% 0px" });
-    [...head, ...vcards].forEach((el) => vio.observe(el));
+    head.forEach((el) => vio.observe(el));
+    // the bento arrives as one piece, its cards in reading order (tall left, the two wide, tall right)
+    const bento = values.querySelector(".bento");
+    if (bento) {
+      const bio = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        vcards.forEach((el, i) => { el.style.setProperty("--d", `${i * 0.12}s`); el.classList.add("in"); });
+        bio.disconnect();
+      }, { rootMargin: "0px 0px -18% 0px" });
+      bio.observe(bento);
+    }
   }
 }
+
+// ---------- values bento (as V1): the arrow opens a card's copy, and closes it again ----------
+document.querySelectorAll(".bento .vgo").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const card = btn.closest(".vcard");
+    const open = card.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Show less" : "Read more");
+  });
+});
 
 // ---------- Our team photo: one picture breaks into pixels, five assemble as a bento ----------
 // The swap loops while the photo is on screen: one (HOLD) → dissolve → bento (HOLD) → dissolve → one.

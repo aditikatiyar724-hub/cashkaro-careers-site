@@ -5,10 +5,14 @@ const fit = () => document.documentElement.style.setProperty("--s", String(inner
 fit();
 addEventListener("resize", fit);
 
-// Back: to the previous page when it was ours, otherwise home.
+// Back: to the previous page when it was a page of this version (so a filter or scroll is kept),
+// otherwise up one level: the job description to the list, the list to the careers home.
 document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", (e) => {
   e.preventDefault();
-  if (document.referrer && new URL(document.referrer).origin === location.origin) history.back();
+  const dir = location.pathname.replace(/[^/]*$/, "");
+  let ours = false;
+  try { const r = new URL(document.referrer); ours = r.origin === location.origin && r.pathname.startsWith(dir) && r.href !== location.href; } catch {}
+  if (ours && history.length > 1) history.back();
   else location.href = b.getAttribute("href");
 }));
 
@@ -70,7 +74,7 @@ if (grid) {
   </div>`;
 
   const teams = ["All", ...new Set(JOBS.map((j) => j.team))];
-  let team = "All";
+  let team = teams.includes(params.get("team")) ? params.get("team") : "All";
   const input = document.querySelector(".sub-head input");
   input.value = params.get("q") || "";
   const pills = document.getElementById("teamPills");
@@ -88,6 +92,10 @@ if (grid) {
     if (!b) return;
     team = b.dataset.team;
     pills.querySelectorAll(".pill").forEach((p) => p.classList.toggle("on", p === b));
+    // Keep the team in the address, so Back from a role lands on the same filter.
+    const u = new URL(location.href);
+    team === "All" ? u.searchParams.delete("team") : u.searchParams.set("team", team);
+    history.replaceState(null, "", u);
     render();
   });
   document.querySelector(".sub-head .search").addEventListener("submit", (e) => { e.preventDefault(); render(); });
@@ -100,6 +108,13 @@ if (grid) {
 }
 
 // ---------- job description ----------
+// The top bar gathers its blur once the page has moved.
+const bar = document.querySelector(".jd-bar");
+if (bar) {
+  const stuck = () => bar.classList.toggle("stuck", scrollY > 4);
+  addEventListener("scroll", stuck, { passive: true });
+  stuck();
+}
 const jd = document.getElementById("jdHead");
 if (jd) {
   const j = JOBS.find((x) => slug(x.role) === params.get("role"));
@@ -107,9 +122,10 @@ if (jd) {
   if (j) {
     jd.querySelector(".jd-cat").textContent = j.team;
     jd.querySelector(".jd-title").textContent = j.role;
+    const exp = document.querySelector(".jd-exp");
+    if (exp) exp.textContent = `${j.exp} experience`;
     document.title = `${j.role} | Careers at CashKaro`;
   }
-  // The application form sits under the description (apply.js); a link to #apply lands on it.
 }
 
 // ---------- Appear ----------
@@ -173,10 +189,14 @@ window.__appear = 1;
     tagIn(document.querySelector(".sub-head .search"), t + 0.1);
     document.querySelectorAll(".pill").forEach((p, i) => tagIn(p, t + 0.3 + i * 0.05));
   } else {                                                  // job description
-    t = letters(document.querySelector(".jd-cat"), 0.3, 0.03);
-    t = letters(document.querySelector(".jd-title"), Math.max(t, 0.45), 0.024);
-    document.querySelectorAll(".jd-meta p").forEach((p) => { t = letters(p, t + 0.05, 0.025); });
+    // The card rises in first and its words letter in over it, all on arrival.
+    tagIn(document.querySelector(".jd-card"), 0);
+    t = letters(document.querySelector(".jd-cat"), 0.2, 0.02);
+    t = letters(document.querySelector(".jd-title"), Math.max(t, 0.3), 0.018);
+    document.querySelectorAll(".jd-meta p").forEach((p) => { t = letters(p, t + 0.03, 0.016); });
+    tagIn(document.querySelector(".jd-apply-top"), 0.3);
     tagIn(document.querySelector(".jd-meta img"), t - 0.1);
+    tagIn(document.querySelector(".jd-exp"), t);
   }
   const loadEnd = t + 0.5;
 
@@ -194,21 +214,20 @@ window.__appear = 1;
 
   const cards = () => document.querySelectorAll("#jobGrid > *").forEach((c, i) => watch(c, (i % 3) * 0.09));
   cards();
-  document.querySelectorAll("a.jd-apply").forEach((s) => watch(s));
-  // Body copy: every heading, paragraph and bullet rises in word by word as it scrolls into view.
+  // Body copy: every heading, paragraph and bullet rises in word by word. On the job description
+  // it all arrives with the card when the page opens (2026-12-17: not on scroll), block after block.
   const blocks = [...document.querySelectorAll(".jd-sec h2, .jd-sec p, .jd-sec li")];
   blocks.forEach((b) => splitText(b, "tw"));
-  const tio = new IntersectionObserver((list) => list.forEach((e) => {
-    if (!e.isIntersecting) return;
-    tio.unobserve(e.target);
-    const ws = [...e.target.querySelectorAll(".tw")].filter((w) => w.closest("h2, p, li") === e.target);
-    const base = performance.now() - born < 400 ? loadEnd : 0;
-    const step = Math.min(0.03, 0.7 / Math.max(ws.length, 1));
-    ws.forEach((w, i) => w.style.setProperty("--d", `${base + i * step}s`));
-    setTimeout(() => e.target.classList.add("lit"), (base + 0.1) * 1000);
-    requestAnimationFrame(() => ws.forEach((w) => w.classList.add("in")));
-  }), { rootMargin: "0px 0px -6% 0px" });
-  blocks.forEach((b) => tio.observe(b));
+  const own = (b) => [...b.querySelectorAll(".tw")].filter((w) => w.closest("h2, p, li") === b);
+  if (blocks.length) {
+    let end = 0.25;
+    blocks.forEach((b, i) => {
+      const ws = own(b), base = 0.25 + Math.min(i * 0.04, 0.6), step = Math.min(0.012, 0.35 / Math.max(ws.length, 1));
+      ws.forEach((w, k) => w.style.setProperty("--d", `${base + k * step}s`));
+      b.dataset.lit = base;
+      end = Math.max(end, base + ws.length * step);
+    });
+  }
   document.querySelectorAll(".footer .foot-top, .footer .foot-links, .footer .social, .footer .copyright").forEach((f, i) => watch(f, i * 0.08));
 
   const grid = document.getElementById("jobGrid");
@@ -227,6 +246,8 @@ window.__appear = 1;
     requestAnimationFrame(() => requestAnimationFrame(() => {
       document.querySelectorAll("[data-in]").forEach(show);
       document.querySelectorAll(".sub-pattern").forEach((p) => p.classList.add("in"));
+      document.querySelectorAll(".tw").forEach((w) => w.classList.add("in"));
+      blocks.forEach((b) => setTimeout(() => b.classList.add("lit"), (+b.dataset.lit + 0.1) * 1000));
     }));
   };
   document.fonts.ready.then(start);

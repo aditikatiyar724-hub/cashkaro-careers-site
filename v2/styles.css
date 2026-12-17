@@ -1130,36 +1130,63 @@ a,button{cursor:pointer}
 .values{overflow:visible}
 .vitem{backface-visibility:hidden}
 
-/* The fan: once the reel has finished, five landscape photos open out on their own (not on scroll) and
-   then turn every second, coverflow style. reel.js adds .in when the ribbons have drawn back and moves
-   each card between five slots (--sx, --ss, --sz, --g): big and in colour in the middle, smaller, further
-   back and black and white toward the sides, 80% of each tucked behind the one in front. Every card is
-   solid (no photo is ever seen through another). */
-.fan{position:absolute;left:0;top:0;width:1440px;height:100%;z-index:2;pointer-events:none;--fy:478px}
-.fan.in{pointer-events:auto}
-.fan-c{position:absolute;left:720px;top:var(--fy);margin:0;width:450px;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#eceef4;
-  box-shadow:0 24px 50px -18px rgba(15,20,36,.35),0 6px 14px -6px rgba(15,20,36,.18);z-index:var(--sz,1);
-  transform:translate(-50%,-50%) translateX(var(--sx,0px)) scale(var(--ss,1));
-  transition:transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s);will-change:transform}
-.fan-c img{width:100%;height:100%;object-fit:cover;filter:grayscale(var(--g,1));transition:filter .6s ease}
-.fan:not(.in) .fan-c{opacity:0;transform:translate(-50%,-50%) scale(.6);transition:transform .35s ease,opacity 0s linear .35s}
-.fan.in .fan-c{opacity:1}
-.fan-open{position:absolute;left:calc(720px + 225px + 70px);top:calc(var(--fy) + 120px);width:52px;height:52px;border-radius:50%;background:#fff;
-  display:flex;align-items:center;justify-content:center;color:#0f1424;box-shadow:0 8px 20px -6px rgba(15,20,36,.25);z-index:9;
-  opacity:0;scale:.6;transition:opacity .3s ease,scale .4s cubic-bezier(.34,1.56,.64,1)}
-.fan.in .fan-open{opacity:1;scale:1;transition-delay:.45s}
-.fan-open svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fan-open:hover{scale:1.08}
-.fan-open:focus-visible{outline:2px solid #1631ff;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.fan-c,.fan-c img,.fan-open{transition:none!important}}
+/* The photo wall: once the reel has finished, three rows of photos rise in on their own (not on scroll)
+   and drift sideways for as long as it is open, the middle row the other way. Each track holds its row
+   twice and runs -50%, so the loop has no seam. reel.js adds .in; paused while closed. */
+.fan{position:absolute;left:0;top:0;width:1440px;height:100%;z-index:2;pointer-events:none;--wy:324px;--th:224.25px;--tw:312px;--gap:8px}
+.wall-row{position:absolute;left:0;width:1440px;height:var(--th);overflow:hidden;opacity:0;translate:0 24px;
+  transition:opacity .5s ease,translate .7s cubic-bezier(.22,1,.36,1)}
+.wall-r1{top:var(--wy)}
+.wall-r2{top:calc(var(--wy) + var(--th) + var(--gap))}
+.wall-r3{top:calc(var(--wy) + 2 * (var(--th) + var(--gap)))}
+.fan.in .wall-row{opacity:1;translate:0 0}
+.fan.in .wall-r2{transition-delay:.1s}
+.fan.in .wall-r3{transition-delay:.2s}
+.wall-track{display:flex;gap:var(--gap);width:max-content;padding-right:var(--gap);animation:wallRun var(--dur,44s) linear infinite;animation-play-state:paused}
+.wall-r1 .wall-track{--dur:125s;margin-left:-60px}
+.wall-r2 .wall-track{--dur:110s;animation-direction:reverse;margin-left:-130px}
+.wall-r3 .wall-track{--dur:136s;margin-left:-20px}
+.fan.in .wall-track{animation-play-state:running}
+@keyframes wallRun{to{transform:translateX(-50%)}}
+.wt{flex:none;margin:0;width:var(--tw);height:var(--th);border-radius:10px;overflow:hidden;background:#eceef4}
+.wt img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){.wall-track{animation:none}.wall-row{transition:none}}
 
-/* "Different minds, one big team." (../minds.css) sits under the gallery (the pinned crew) in .events;
-   everything below it moves down by its height, --minds-h, on top of --crew-x (2026-12-17) */
-.page{--minds-h:1400px;height:calc(8205px + var(--grow) + var(--foot-h) + var(--crew-x) + var(--minds-h))}
+/* "The people behind the savings" (../minds.css) goes right under the team section's pinned track
+   (it had no top in v2, so it sat over the reel); everything below moves down by its height, --minds-h,
+   on top of --crew-x. Same height as the main page's (1405px). */
+.page{--minds-h:1490px;height:calc(8205px + var(--grow) + var(--foot-h) + var(--crew-x) + var(--minds-h))}
 .events{height:calc(4060px + var(--crew-x) + var(--minds-h))}
 .footer{top:calc(8205px + var(--grow) + var(--crew-x) + var(--minds-h))}
 .minds{top:calc(1175px + var(--crew-x))}
 .values{top:calc(1175px + var(--crew-x) + var(--minds-h))}
 .team{top:calc(2197px + var(--crew-x) + var(--minds-h))}
 .journey-img,.journey-fade{top:calc(3202.883px + var(--crew-x) + var(--minds-h))}
-.journey{top:calc(3307.41px + var(--crew-x) + var(--minds-h))}
+.journey{top:calc(3267.41px + var(--crew-x) + var(--minds-h))}
+/* the wall's rows are taller than the room under the text, so once the wall opens the scroll carries the
+   heading, subheading, stickers and wall up together (reel.js sets --lift); the heading may leave the top */
+.crew-pin .crew-ics,.crew-pin .crew-h,.crew-pin .crew-line,.crew-pin .fan{translate:0 calc(var(--lift,0) * -1px)}
+/* the wall prints in black and white; a photo takes its colour back under the pointer */
+.wt img{filter:grayscale(1);transition:filter .45s cubic-bezier(.22,1,.36,1)}
+.fan.in .wt{pointer-events:auto}
+.wt:hover img{filter:none}
+.crew-pin .crew-ics,.crew-pin .crew-h,.crew-pin .crew-line{opacity:clamp(0, calc(1 - var(--lift,0) / 220), 1)}
+
+/* We love what we do (2026-12-17): the copy and the arrows placed as V1 places them (../styles.css): the
+   title top left, the arrow top right (card 4: under the title, at the right), the copy folded until the
+   arrow is pressed (main.js toggles .open). Colours and art stay this version's own. */
+.vtext{left:36px;right:36px;top:60px;gap:0}
+.vcard-1 .vtitle{padding-right:64px}
+.vcard-2 .vtext,.vcard-3 .vtext{right:auto;width:236px}
+.vcard-2 .vtext{top:45px;width:262px}
+.vcard-2 .vbody-wrap{--vgap:14px}
+.vgo{right:28px;top:56px;z-index:1;width:48px;height:48px;padding:0;border:0;cursor:pointer;border-radius:50%;display:grid;place-items:center;background:#0f1424;color:#fff;transition:transform .5s cubic-bezier(.34,1.36,.64,1)}
+.vcard-2 .vgo{top:51px}
+.vcard-4 .vtext .vgo{align-self:flex-end;margin:24px -8px 0 0}
+.vgo:focus-visible{outline:3px solid #1631ff;outline-offset:3px}
+.bento .vbody-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1)}
+.bento .vbody-wrap>.vbody{overflow:hidden;min-height:0;margin:0;font-size:19px;opacity:0;transition:opacity .35s ease,padding-top .55s cubic-bezier(.22,1,.36,1)}
+.bento .vcard.open .vbody-wrap{grid-template-rows:1fr}
+.bento .vcard.open .vbody-wrap>.vbody{opacity:.6;padding-top:var(--vgap,24px);transition-delay:.08s,0s}
+.vcard.open .vgo{transform:rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.vgo,.bento .vbody-wrap,.bento .vbody-wrap>.vbody{transition:none}}

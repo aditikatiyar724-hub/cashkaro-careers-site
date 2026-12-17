@@ -1,0 +1,48 @@
+/* V2 only (2026-12-17): "The people behind the savings" cards. Shadows stay grey and subtle, gradients gentle. Each card is a soft tint of its own colour
+   with a fine grain; on top, the role as a chip and a round arrow, then the name; below, an arch of the
+   colour (lit from the top) with the cut-out portrait
+   standing in it and rising past its top; the person's line sits on a frosted pill across the foot.
+   Loaded after ../minds.css, which V1 still uses as it was; the entrance (minds.js) is the same. */
+.mc-grid{gap:28px}
+.mind.mc{position:relative;display:block;height:520px;padding:22px 22px 0;box-sizing:border-box;border-radius:32px;
+  background:linear-gradient(180deg,#fff 0%,var(--mc-bg) 100%);
+  overflow:hidden;isolation:isolate;
+  box-shadow:inset 0 0 0 1px rgba(14,20,48,.05),0 1px 2px rgba(14,20,48,.05),0 14px 30px -18px rgba(14,20,48,.18);
+  transition:translate .5s var(--mi-ease),box-shadow .5s var(--mi-ease)}
+/* grain over everything but the copy */
+.mind.mc::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:.35;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+
+.mc-top{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mc-role{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px 0 11px;border-radius:999px;
+  background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(14,20,48,.08);
+  font-weight:600;font-size:12.5px;letter-spacing:.01em;color:#0e1430;white-space:nowrap}
+.mc-role i{width:7px;height:7px;border-radius:50%;background:var(--mc)}
+.mc-go{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#0e1430;color:#fff;
+  transition:background .45s var(--mi-ease),rotate .55s cubic-bezier(.34,1.4,.64,1)}
+.mc-go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mc .mind-name{position:relative;z-index:4;margin:18px 0 0;white-space:normal;overflow:visible;font-weight:800;font-size:32px;line-height:1.02;letter-spacing:-.035em;color:#0e1430;text-wrap:balance}
+
+/* the arch and the portrait */
+.mc-stage{position:absolute;inset:auto 14px 14px;height:66%;pointer-events:none;z-index:1;clip-path:inset(-60% 0 0 0 round 0 0 22px 22px)}
+.mc-block{position:absolute;inset:26% 0 0;overflow:hidden;border-radius:999px 999px 22px 22px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 78%,var(--mc2)) 0%,var(--mc) 100%);
+  transition:scale .7s var(--mi-ease);transform-origin:50% 100%}
+.mc-ph{position:absolute;left:50%;bottom:0;height:94%;width:auto;max-width:none;translate:-50% 0;transform-origin:50% 100%;
+  filter:grayscale(1) contrast(1.1) drop-shadow(0 10px 16px rgba(0,0,0,.12));transition:scale .8s var(--mi-ease)}
+
+/* their line, on frosted glass across the foot */
+.mc .mind-line{position:absolute;left:24px;right:24px;bottom:24px;z-index:4;margin:0;padding:12px 16px;border-radius:16px;
+  background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 6px 16px -10px rgba(14,20,48,.25);
+  font-weight:600;font-size:14px;line-height:1.35;color:#0e1430;text-wrap:pretty}
+.mc .mind-line::before{content:"\201C";margin-right:2px;color:var(--mc);font-weight:800}
+.mc .mind-line::after{content:"\201D";margin-left:1px;color:var(--mc);font-weight:800}
+
+@media (hover:hover){
+  .mind.mc:hover{translate:0 -6px;box-shadow:inset 0 0 0 1px rgba(14,20,48,.05),0 1px 2px rgba(14,20,48,.05),0 20px 36px -20px rgba(14,20,48,.24)}
+  .mind.mc:hover .mc-block{scale:1.035}
+  .mind.mc:hover .mc-ph{scale:1.05}
+  .mind.mc:hover .mc-go{background:var(--mc);rotate:45deg}
+}
+@media (prefers-reduced-motion:reduce){.mind.mc,.mc-block,.mc-ph,.mc-go{transition:none}}

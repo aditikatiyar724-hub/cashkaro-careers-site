@@ -10,20 +10,24 @@
 <link rel="stylesheet" href="apply.css">
 </head>
 <body>
-<div class="page sub">
-  <!-- Job description: Figma 1069:8663 -->
-  <header class="sub-hero">
-    <div class="sub-pattern l" aria-hidden="true"><img src="assets/jobs-hero-pattern.png" alt=""></div>
-    <div class="sub-pattern r" aria-hidden="true"><img src="assets/jobs-hero-pattern.png" alt=""></div>
-    <a class="sub-logo" href="index.html" aria-label="CashKaro careers home"><img src="assets/cashkaro-logo-white.png" alt="CashKaro"></a>
-    <a class="back" href="index.html" data-back><i aria-hidden="true">&larr;</i>Back</a>
+<div class="page sub jd-page">
+  <!-- Job description v2: Figma Career-page 1113:9088 (the role on a blue card left, the copy right) -->
+  <!-- Top bar: Back and Apply Now stay at the top; the copy blurs away under it as it scrolls -->
+  <div class="jd-bar">
+    <a class="back" href="jobs.html" data-back><i aria-hidden="true">&larr;</i>Back</a>
+  </div>
+  <div class="jd-layout">
+  <header class="jd-card">
+    <div class="sub-pattern l" aria-hidden="true"><img src="assets/jobs-hero-pattern.webp" alt=""></div>
     <div class="jd-head" id="jdHead">
       <p class="jd-cat">Product &amp; Technology</p>
       <h1 class="jd-title">Senior Software Developer</h1>
-      <div class="jd-meta"><p>Full time</p><img src="assets/jd-meta-sep.svg" alt=""><p>Gurugram</p></div>
+      <div class="jd-meta"><p>Full time</p><img src="assets/jd-card-sep.svg" alt="" width="2" height="16"><p>Gurugram</p></div>
     </div>
+    <p class="jd-exp">4-5 Years experience</p>
   </header>
 
+  <div class="jd-main">
   <article class="jd-body">
     <a class="jd-apply jd-apply-top" href="#apply"><span>Apply Now</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <section class="jd-sec">
@@ -63,71 +67,73 @@
     </section>
   </article>
   <main class="ap-body" id="apply">
-    <h2 class="ap-title">Apply for this role</h2>
-    <form class="ap-form" id="apForm" novalidate>
-      <fieldset class="ap-group">
-        <legend>About you</legend>
-        <div class="ap-grid">
-          <label class="fld span2"><input name="name" autocomplete="name" placeholder=" " required><span>Full name</span><em></em></label>
-          <label class="fld pre"><b>+91</b><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder=" " required><span>Phone number</span><em></em></label>
-          <label class="fld"><input name="email" type="email" autocomplete="email" placeholder=" " required><span>Email</span><em></em></label>
-          <label class="fld span2 area"><textarea name="address" rows="2" autocomplete="street-address" placeholder=" " required></textarea><span>Address</span><em></em></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="ap-group">
-        <legend>Experience</legend>
-        <div class="ap-grid">
-          <div class="span2 ap-q" role="radiogroup" aria-labelledby="expLabel" data-req="exp">
-            <p class="ap-q-label" id="expLabel">Years of experience</p>
-            <div class="ap-chips">
-              <label class="chip"><input type="radio" name="exp" value="0-1"><span>0 to 1</span></label>
-              <label class="chip"><input type="radio" name="exp" value="1-3"><span>1 to 3</span></label>
-              <label class="chip"><input type="radio" name="exp" value="3-5"><span>3 to 5</span></label>
-              <label class="chip"><input type="radio" name="exp" value="5-8"><span>5 to 8</span></label>
-              <label class="chip"><input type="radio" name="exp" value="8-12"><span>8 to 12</span></label>
-              <label class="chip"><input type="radio" name="exp" value="12+"><span>12+</span></label>
-            </div>
-            <em></em>
+      <h2 class="ap-title">Apply for this role</h2>
+      <form class="ap-form" id="apForm" novalidate>
+        <fieldset class="ap-group">
+          <legend>About you</legend>
+          <div class="ap-grid">
+            <label class="fld span2"><input name="name" autocomplete="name" placeholder=" " required><span>Full name</span><em></em></label>
+            <label class="fld pre"><b>+91</b><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder=" " required><span>Phone number</span><em></em></label>
+            <label class="fld"><input name="email" type="email" autocomplete="email" placeholder=" " required><span>Email</span><em></em></label>
+            <label class="fld span2 area"><textarea name="address" rows="2" autocomplete="street-address" placeholder=" " required></textarea><span>Address</span><em></em></label>
           </div>
-          <label class="fld span2"><input name="company" autocomplete="organization" placeholder=" " required><span>Current company</span><em></em></label>
-          <label class="fld pre suf"><b>&#8377;</b><input name="current" inputmode="decimal" placeholder=" " required><span>Current salary</span><i>LPA</i><em></em></label>
-          <label class="fld pre suf"><b>&#8377;</b><input name="expected" inputmode="decimal" placeholder=" " required><span>Expected salary</span><i>LPA</i><em></em></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="ap-group">
-        <legend>Resume</legend>
-        <label class="drop" id="drop">
-          <input type="file" name="resume" accept=".pdf,.doc,.docx">
-          <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
-          <span class="drop-txt"><strong>Drop your resume here, or <u>browse</u></strong><small>PDF or Word, up to 5 MB</small></span>
-        </label>
-        <div class="file" id="file" hidden>
-          <span class="file-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
-          <span class="file-txt"><strong id="fileName"></strong><small id="fileSize"></small></span>
-          <button type="button" class="file-x" id="fileX" aria-label="Remove resume"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        </div>
-        <em class="drop-err" id="dropErr"></em>
-      </fieldset>
-
-      <button class="jd-apply ap-submit" type="submit"><span>Apply Now</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </form>
-
-    <section class="ap-done" id="apDone" hidden aria-live="polite">
-      <span class="ap-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <h2>Application sent</h2>
-      <p>Thanks, <span id="doneName"></span>. We will get back to you at <span id="doneEmail"></span>.</p>
-      <a class="back ap-more" href="jobs.html"><i aria-hidden="true">&larr;</i>See more roles</a>
-    </section>
-  </main>
+        </fieldset>
+  
+        <fieldset class="ap-group">
+          <legend>Experience</legend>
+          <div class="ap-grid">
+            <div class="span2 ap-q" role="radiogroup" aria-labelledby="expLabel" data-req="exp">
+              <p class="ap-q-label" id="expLabel">Years of experience</p>
+              <div class="ap-chips">
+                <label class="chip"><input type="radio" name="exp" value="0-1"><span>0 to 1</span></label>
+                <label class="chip"><input type="radio" name="exp" value="1-3"><span>1 to 3</span></label>
+                <label class="chip"><input type="radio" name="exp" value="3-5"><span>3 to 5</span></label>
+                <label class="chip"><input type="radio" name="exp" value="5-8"><span>5 to 8</span></label>
+                <label class="chip"><input type="radio" name="exp" value="8-12"><span>8 to 12</span></label>
+                <label class="chip"><input type="radio" name="exp" value="12+"><span>12+</span></label>
+              </div>
+              <em></em>
+            </div>
+            <label class="fld span2"><input name="company" autocomplete="organization" placeholder=" " required><span>Current company</span><em></em></label>
+            <label class="fld pre suf"><b>&#8377;</b><input name="current" inputmode="decimal" placeholder=" " required><span>Current salary</span><i>LPA</i><em></em></label>
+            <label class="fld pre suf"><b>&#8377;</b><input name="expected" inputmode="decimal" placeholder=" " required><span>Expected salary</span><i>LPA</i><em></em></label>
+          </div>
+        </fieldset>
+  
+        <fieldset class="ap-group">
+          <legend>Resume</legend>
+          <label class="drop" id="drop">
+            <input type="file" name="resume" accept=".pdf,.doc,.docx">
+            <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+            <span class="drop-txt"><strong>Drop your resume here, or <u>browse</u></strong><small>PDF or Word, up to 5 MB</small></span>
+          </label>
+          <div class="file" id="file" hidden>
+            <span class="file-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+            <span class="file-txt"><strong id="fileName"></strong><small id="fileSize"></small></span>
+            <button type="button" class="file-x" id="fileX" aria-label="Remove resume"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          </div>
+          <em class="drop-err" id="dropErr"></em>
+        </fieldset>
+  
+        <button class="jd-apply ap-submit" type="submit"><span>Apply Now</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+  
+      <section class="ap-done" id="apDone" hidden aria-live="polite">
+        <span class="ap-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h2>Application sent</h2>
+        <p>Thanks, <span id="doneName"></span>. We will get back to you at <span id="doneEmail"></span>.</p>
+        <a class="back ap-more" href="jobs.html"><i aria-hidden="true">&larr;</i>See more roles</a>
+      </section>
+    </main>
+  </div>
+  </div>
   <div class="jd-end"></div>
 
   <footer class="footer" data-node="1046:7992">
     <div class="foot">
       <div class="foot-top">
         <div class="foot-brand">
-          <span class="logo-chip"><img class="logo" src="assets/cashkaro-logo.png" alt="CashKaro" width="623" height="126"></span>
+          <span class="logo-chip"><img class="logo" src="assets/cashkaro-logo.webp" alt="CashKaro" width="623" height="126"></span>
           <div class="foot-social"><a href="#" aria-label="LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v6M8 7.500v.01M12 17v-3.500a2.300 2.300 0 0 1 4.600 0V17M12 11v6"/></svg></a><a href="#" aria-label="Instagram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500v.01"/></svg></a><a href="#" aria-label="X"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></a><a href="#" aria-label="YouTube"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="m10.500 9.500 4 2.500-4 2.500z"/></svg></a></div>
         </div>
         <nav class="foot-groups" aria-label="Footer"><div><h3>About CashKaro</h3><a href="#">About us</a><a href="#">Press</a><a href="#">Blog</a><a href="#">Testimonials</a></div><div><h3>Useful reads</h3><a href="#">Terms and conditions</a><a href="#">Privacy and cookie policy</a><a href="#">Anti-spam policy</a></div><div><h3>Special pages</h3><a href="#">Refer and earn</a><a href="#">Careers</a><a href="#">Become our partner</a></div><div><h3>Connect with us</h3><a href="#">Help</a><a href="#">Contact us</a></div></nav>

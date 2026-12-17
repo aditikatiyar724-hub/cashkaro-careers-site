@@ -2,7 +2,7 @@
 // role's team (renders in assets/jdv). It floats slowly and leans a touch towards the
 // cursor while the cursor is over the header.
 (() => {
-  const host = document.querySelector(".sub-hero");
+  const host = document.querySelector(".jd-card, .sub-hero");
   if (!host || !document.getElementById("jdHead")) return;
   const known = ["server", "laptop", "pen", "compass", "chart", "megaphone", "handshake"];
   const kind = known.includes(document.body.dataset.visual) ? document.body.dataset.visual : "server";

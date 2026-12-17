@@ -5,8 +5,8 @@
 // gradient and a sheen. The section is pinned (.crew-pin) and works on scroll: the
 // photos run along the ribbons (the two in opposite directions) only as the page
 // scrolls, and over the last part of the hold the ribbons draw back to the sides
-// with swallowtail ends; then a fan of five landscape photos opens in their place on
-// its own and turns every second (.fan); scrolling up plays it backwards. Idle when nothing moves.
+// with swallowtail ends; then a wall of three drifting rows of photos rises in their
+// place on its own (.fan.wall); scrolling up plays it backwards. Idle when nothing moves.
 (() => {
   const stage = document.querySelector(".reel");
   if (!stage) return;
@@ -230,28 +230,13 @@
 
   let glowAt = -1, show = 0, shown = 0, last = 0, travel = 0, raf = 0, visible = false;
 
-  // ---- the fan: five slots, the cards turn through them every second while it is open ----
+  // ---- the photo wall: opens on its own once the ribbons have drawn back, closes on the way back up ----
   const fan = stage.closest(".crew-pin").querySelector(".fan");
-  const cards = fan ? [...fan.querySelectorAll(".fan-c")] : [];
-  // slot -2..2: x offset, scale (of a 450px card), stacking, greyscale; 80% of each card behind the one in front
-  const SLOTS = { "-2": [-212, 0.6, 1, 1], "-1": [-123, 0.756, 2, 1], "0": [0, 1, 3, 0], "1": [123, 0.756, 2, 1], "2": [212, 0.6, 1, 1] };
-  let turn = 0, timer = 0, fanOpen = false;
-  const place = (entering) => cards.forEach((el, i) => {
-    let slot = ((i - turn) % 5 + 5) % 5 - 2;                 // -2..2
-    const [x, sc, z, g] = SLOTS[slot];
-    el.style.setProperty("--sx", x + "px"); el.style.setProperty("--ss", sc);
-    el.style.setProperty("--sz", z); el.style.setProperty("--g", g);
-    el.style.setProperty("--d", entering ? Math.abs(slot) * 0.12 + "s" : "0s");   // the sides open out a beat after the middle
-  });
+  let fanOpen = false;
   const fanShow = (on) => {
     if (!fan || on === fanOpen) return;
     fanOpen = on;
-    clearInterval(timer);
-    if (on) {
-      place(true);
-      fan.classList.add("in");
-      if (!still) timer = setInterval(() => { if (visible && !document.hidden) { turn++; place(false); } }, 1000);
-    } else fan.classList.remove("in");
+    fan.classList.toggle("in", on);
   };
   const frame = (now) => {
     raf = 0;
@@ -269,6 +254,18 @@
     RIBBONS.forEach((r) => { r.offset = Math.sign(r.speed) * travel; });
     // once the ribbons have drawn back, the fan opens on its own (and closes on the way back up)
     fanShow(p > 0.66);
+    // past that point the scroll carries the text and the wall up, one for one, until the wall's top row is 44px from the top
+    if (fan) {
+      const sc = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--s")) || innerWidth / 1440;
+      const cs = getComputedStyle(fan), v = (n) => parseFloat(cs.getPropertyValue(n)) || 0;
+      const foot = v("--wy") + 3 * v("--th") + 2 * v("--gap");
+      const ph = pin.getBoundingClientRect().height / sc, range = (track.getBoundingClientRect().height - pin.getBoundingClientRect().height) / sc;
+      // far enough that the wall's top row sits 64px from the top, the same as View Gallery's distance from the bottom (the heading and subheading leave the screen),
+      // and further if the wall's foot would still be below the screen
+      const room = Math.max(v("--wy") - 64, foot - (ph - 24));
+      const lift = Math.min(room, Math.max(0, (p - 0.66) * range));
+      pin.style.setProperty("--lift", lift.toFixed(1));
+    }
     const settling = Math.abs(goal - travel) > 0.05 || Math.abs(show - shown) > 0.001;
     ctx.clearRect(0, 0, cv.width, cv.height);
     RIBBONS.forEach((r) => {

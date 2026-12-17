@@ -1,9 +1,10 @@
-/* V1 / V2 switch: a small fixed pill, bottom right, on both versions.
+/* V1 / V2 / V3 switch: a small fixed pill, bottom right, on every version.
    Switching keeps your place on the page (same share of the scroll). */
 (() => {
-  const inV2 = /\/v2\//.test(location.pathname);
-  const here = inV2 ? 2 : 1;
-  const url = inV2 ? { 1: "../", 2: "./" } : { 1: "./", 2: "v2/" };
+  const m = location.pathname.match(/\/v([23])\//);
+  const here = m ? +m[1] : 1;
+  const up = m ? "../" : "./";
+  const url = { 1: up, 2: up + "v2/", 3: up + "v3/" };
 
   const css = document.createElement("style");
   css.textContent = `
@@ -20,7 +21,7 @@
   box.className = "vsw";
   box.setAttribute("role", "group");
   box.setAttribute("aria-label", "Page version");
-  for (const v of [1, 2]) {
+  for (const v of [1, 2, 3]) {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = "V" + v;

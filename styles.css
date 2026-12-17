@@ -973,7 +973,7 @@ a,button{cursor:pointer}
 
 /* "Different minds, one big team." (minds.css) sits under the photo section at 1175px in .events;
    everything below it moves down by its height, --minds-h (2026-12-17) */
-.page{--minds-h:1400px;height:calc(8577px + var(--minds-h))}
+.page{--minds-h:1405px;height:calc(8577px + var(--minds-h))}
 .events{height:calc(4060px + var(--minds-h))}
 .footer{top:calc(8205px + var(--minds-h))}
 .minds{top:1175px}

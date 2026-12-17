@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Careers at CashKaro</title>
-<link rel="stylesheet" href="styles.css?v=role3">
+<link rel="stylesheet" href="styles.css?v=fan3y-vgo">
+<link rel="stylesheet" href="../minds.css?v=5">
+<link rel="stylesheet" href="../minds-pegs.css?v=5">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -15,75 +17,121 @@
 
     <!-- Our team (from layout 8, "Wall"): the counts, the line, the rooftop photo -->
     <div class="crew" id="crew" aria-labelledby="crew-h">
-      <h2 class="crew-h" id="crew-h" data-reveal data-counts><span class="stat"><span class="n" data-count="300" data-suffix="+">300+</span> people</span> <span class="stat"><span class="n" data-count="6" data-suffix="+">6+</span> teams</span><br><span class="stat"><span class="n" data-count="4">4</span> products</span> <span class="stat"><span class="n">One</span> mission</span></h2>
-      <p class="crew-line" data-reveal>The people behind every rupee of cashback.</p>
-      <!-- a carousel that turns on its own: the centre photo in colour, one smaller black and white photo either side -->
-      <div class="crew-stage" id="crewStage" data-reveal>
-        <div class="crew-slide"><img src="assets/team-rooftop.jpg" alt="The team together on the office terrace at sunset" decoding="async"></div>
-        <div class="crew-slide"><img src="assets/pol-celebrate-a.jpg" alt="" decoding="async"></div>
-        <div class="crew-slide"><img src="assets/pol-play-b.jpg" alt="" decoding="async"></div>
-        <div class="crew-slide"><img src="assets/pol-hustle-a.jpg" alt="" decoding="async"></div>
-        <div class="crew-slide"><img src="assets/pol-celebrate-c.jpg" alt="" decoding="async"></div>
-        <div class="crew-slide"><img src="assets/pol-hustle-b.jpg" alt="" decoding="async"></div>
-        <button class="crew-go crew-go-prev" type="button" data-crew-go="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button class="crew-go crew-go-next" type="button" data-crew-go="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+     <!-- pinned while the page scrolls the reel (reel.js); the track below it is the scroll distance -->
+     <div class="crew-pin">
+      <!-- the stickers round the heading, as on the main page's V2 (hashtag pills, star bursts, dots, a tape) -->
+      <div class="crew-ics" aria-hidden="true"><span class="ci" style="left:250px;top:90px;--k:0"><span class="ci-in"><span class="sticker" style="rotate:10deg;background:#fff;border:1.5px solid #d6dcff;color:#1631ff">#teamwork</span></span></span><span class="ci" style="left:385px;top:70px;--k:1"><span class="ci-in"><i class="ci-dot" style="width:18px;height:18px;background:#edc85b"></i></span></span><span class="ci" style="left:150px;top:230px;--k:2"><span class="ci-in"><img src="assets/bf2895623d29458c.svg" alt="" style="rotate:-10deg;width:64px;height:64px"></span></span><span class="ci" style="left:300px;top:355px;--k:3"><span class="ci-in"><span class="sticker" style="rotate:7deg;background:#f28b82;color:#fff">#culture</span></span></span><span class="ci" style="left:1170px;top:100px;--k:4"><span class="ci-in"><span class="sticker" style="rotate:-9deg;background:#1631ff;color:#fff">#diwaliparty</span></span></span><span class="ci" style="left:1062px;top:72px;--k:5"><span class="ci-in"><span class="sticker" style="rotate:8deg;background:#edc85b;color:#4a3700">#holi</span></span></span><span class="ci" style="left:1085px;top:370px;--k:6"><span class="ci-in"><i class="ci-dot" style="width:64px;height:64px;background:#a8d8c2;opacity:.8"></i></span></span><span class="ci" style="left:330px;top:215px;--k:7"><span class="ci-in"><i class="ci-tape" style="rotate:14deg"></i></span></span><span class="ci" style="left:1335px;top:155px;--k:8"><span class="ci-in"><i class="ci-dot" style="width:14px;height:14px;background:#e8708f"></i></span></span><span class="ci" style="left:1114px;top:156px;--k:9"><span class="ci-in"><img src="assets/bf2895623d29458c.svg" alt="" style="rotate:18deg;width:40px;height:40px;filter:hue-rotate(110deg) saturate(1.4)"></span></span><span class="ci" style="left:430px;top:378px;--k:10"><span class="ci-in"><i class="ci-dot" style="width:22px;height:22px;background:#8fa2ff;opacity:.7"></i></span></span></div>
+      <h2 class="crew-h" id="crew-h" data-counts>Where the work<br>feels like play</h2>
+      <p class="crew-line">300+ people across 6+ teams, building four products<br>that help India save on every order.</p>
+      <!-- Rewind reel: two curved ribbons carry the year’s photos past each other (reel.js) -->
+      <div class="reel" data-reveal role="img" aria-label="Photos from the year: town halls, festivals, sports days and the team together">
+        <div class="reel-grid" aria-hidden="true"></div>
+        <canvas class="reel-glow" aria-hidden="true"></canvas>
+        <canvas class="reel-c" aria-hidden="true"></canvas>
+      </div>
+      <!-- After the ribbons draw back: three rows of photos drifting past, the middle row the other way (reel.js adds .in) -->
+      <div class="fan" aria-label="Moments from the year">
+        <figure class="fan-c"><img src="assets/life/celebrate-1.jpg" alt="Colleagues at a festival celebration" loading="lazy" decoding="async"></figure>
+        <figure class="fan-c"><img src="assets/life/hustle-2.jpg" alt="A team working together at the office" loading="lazy" decoding="async"></figure>
+        <figure class="fan-c"><img src="assets/team-rooftop.jpg" alt="The team together on the office terrace at sunset" loading="lazy" decoding="async"></figure>
+        <figure class="fan-c"><img src="assets/life/play-2.jpg" alt="Colleagues at the sports day" loading="lazy" decoding="async"></figure>
+        <figure class="fan-c"><img src="assets/life/celebrate-4.jpg" alt="The team celebrating together" loading="lazy" decoding="async"></figure>
+        <a class="fan-open" href="gallery.html" aria-label="Open the gallery"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></a>
       </div>
       <div class="crew-nav" data-reveal>
-        <a class="crew-all" href="gallery.html" aria-label="View gallery"><span class="crew-all-t"><span class="t-full">View Complete Gallery</span><span class="t-short" aria-hidden="true">View Gallery</span></span><span class="crew-all-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="crew-cta" href="gallery.html"><span>View Gallery</span><span class="crew-cta-arrow"><img src="assets/7400e85f004b9edc.svg" alt=""></span></a>
       </div>
+     </div>
     </div>
 
-    <!-- We love what we do (values) -->
-    <div class="values">
-      <div class="sec-header values-header">
-        <h2 class="h88">We love what we do</h2>
-        <p class="sec-sub">so we never have to go to work!</p>
+    <!-- Different minds, one big team: the leads as black and white prints (minds.css, minds.js) -->
+    <div class="minds" id="minds" aria-labelledby="minds-h">
+      <div class="minds-head">
+        <h2 class="minds-h" id="minds-h">The people behind the savings</h2>
+        <p class="minds-sub">Six crafts, six very different ways of thinking, and one shared obsession:<br>helping India pay less on every order.</p>
       </div>
-
-      <!-- four tiles side by side under the heading.
-           Each tile carries a frosted pill with its title and an arrow; on hover or focus the pill opens to the line -->
-      <ul class="vrow" id="vrow">
-        <li class="vitem vitem-1" tabindex="0">
-          <div class="vtile">
-            <div class="vart vart-1"><img src="assets/727372a6974e65e9.png" alt=""></div>
-            <div class="vpill">
-              <div class="vpill-text"><h3 class="vtitle">Small teams, big impact</h3><div class="vbody-wrap"><p class="vbody">At CashKaro, you get to embrace your individuality instead of feeling lost amidst a large team.</p></div></div>
-              <span class="vgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
+      <ul class="minds-grid pc-grid">
+        <li class="mind pc" style="--i:0;--c:#ff7a45;--c2:#ffc46b;--sw:-1.2s">
+          <div class="pc-card">
+            <span class="pc-peg" aria-hidden="true"></span>
+            <figure class="pc-ph"><img src="assets/team-cut/m1.webp" alt="Yogesh Nandarapu, Senior Engineering Manager" loading="lazy" decoding="async"></figure>
+            <div class="pc-text"><h3 class="mind-name">Yogesh Nandarapu</h3><p class="pc-role">Senior Engineering Manager,<br>CashKaro</p><svg class="pc-marks" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 17 12 9M11 22 22 12M17 25 25 19"/></svg></div>
           </div>
         </li>
-        <li class="vitem vitem-2" tabindex="0">
-          <div class="vtile">
-            <div class="vart vart-2"><img src="assets/employee-experience-stars.png" alt=""></div>
-            <div class="vpill">
-              <div class="vpill-text"><h3 class="vtitle">Employee experience</h3><div class="vbody-wrap"><p class="vbody">We have amazing learning sessions and annual holiday parties that make life at CashKaro so much fun.</p></div></div>
-              <span class="vgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
+        <li class="mind pc" style="--i:1;--c:#8b5cf6;--c2:#c4a6ff;--sw:-3.9s">
+          <div class="pc-card">
+            <span class="pc-peg" aria-hidden="true"></span>
+            <figure class="pc-ph"><img src="assets/team-cut/m2.webp" alt="Mohsin Fazal Dingankar, Senior Director" loading="lazy" decoding="async"></figure>
+            <div class="pc-text"><h3 class="mind-name">Mohsin Fazal Dingankar</h3><p class="pc-role">Senior Director,<br>CashKaro</p><svg class="pc-marks" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 17 12 9M11 22 22 12M17 25 25 19"/></svg></div>
           </div>
         </li>
-        <li class="vitem vitem-3" tabindex="0">
-          <div class="vtile">
-            <div class="vart vart-3"><img src="assets/4aaf3dd499d2ab39.png" alt=""></div>
-            <div class="vpill">
-              <div class="vpill-text"><h3 class="vtitle">Compensation</h3><div class="vbody-wrap"><p class="vbody">We offer a competitive equity package to full time employees along with learning programs.</p></div></div>
-              <span class="vgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
+        <li class="mind pc" style="--i:2;--c:#3b5bff;--c2:#7fd3ff;--sw:-2.4s">
+          <div class="pc-card">
+            <span class="pc-peg" aria-hidden="true"></span>
+            <figure class="pc-ph"><img src="assets/team-cut/m3.webp" alt="Devendra Singh Rana, Senior Design Director" loading="lazy" decoding="async"></figure>
+            <div class="pc-text"><h3 class="mind-name">Devendra Singh Rana</h3><p class="pc-role">Senior Design Director,<br>CashKaro</p><svg class="pc-marks" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 17 12 9M11 22 22 12M17 25 25 19"/></svg></div>
           </div>
         </li>
-        <li class="vitem vitem-4" tabindex="0">
-          <div class="vtile">
-            <div class="vart vart-4"><div class="v4-art-in"><img src="assets/494ff4a0c83f7216.png" alt=""></div></div>
-            <div class="vpill">
-              <div class="vpill-text"><h3 class="vtitle">An Environment for Innovation</h3><div class="vbody-wrap"><p class="vbody">We create a culture for innovation by giving an employee the prowess to create, make and innovate.</p></div></div>
-              <span class="vgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
+        <li class="mind pc" style="--i:0;--c:#10b981;--c2:#b6f09c;--sw:-4.6s">
+          <div class="pc-card">
+            <span class="pc-peg" aria-hidden="true"></span>
+            <figure class="pc-ph"><img src="assets/team-cut/m4.webp" alt="Harmeet, Product Manager" loading="lazy" decoding="async"></figure>
+            <div class="pc-text"><h3 class="mind-name">Harmeet</h3><p class="pc-role">Product Manager,<br>CashKaro</p><svg class="pc-marks" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 17 12 9M11 22 22 12M17 25 25 19"/></svg></div>
+          </div>
+        </li>
+        <li class="mind pc" style="--i:1;--c:#f43f5e;--c2:#ffa53d;--sw:-0.6s">
+          <div class="pc-card">
+            <span class="pc-peg" aria-hidden="true"></span>
+            <figure class="pc-ph"><img src="assets/team-cut/m5.webp" alt="Vikram Sethi, Finance" loading="lazy" decoding="async"></figure>
+            <div class="pc-text"><h3 class="mind-name">Vikram Sethi</h3><p class="pc-role">Finance,<br>CashKaro</p><svg class="pc-marks" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 17 12 9M11 22 22 12M17 25 25 19"/></svg></div>
+          </div>
+        </li>
+        <li class="mind pc" style="--i:2;--c:#06b6d4;--c2:#a78bfa;--sw:-3.1s">
+          <div class="pc-card">
+            <span class="pc-peg" aria-hidden="true"></span>
+            <figure class="pc-ph"><img src="assets/team-cut/m6.webp" alt="Tara Menon, Product" loading="lazy" decoding="async"></figure>
+            <div class="pc-text"><h3 class="mind-name">Tara Menon</h3><p class="pc-role">Product,<br>CashKaro</p><svg class="pc-marks" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 17 12 9M11 22 22 12M17 25 25 19"/></svg></div>
           </div>
         </li>
       </ul>
     </div>
 
+    <!-- We love what we do (values) -->
+    <div class="values" id="values">
+      <div class="sec-header values-header">
+        <span class="eyebrow"><img src="assets/d3bd8ce6e2cdc9d9.svg" alt="">WHY CASHKARO?</span>
+        <h2 class="h88">Work that loves you back</h2>
+        <p class="sec-sub">Small teams, clear goals and the freedom to try new things, every single day.</p>
+      </div>
+
+      <div class="bento">
+      <article class="vcard vcard-1">
+        <div class="vtext"><h3 class="vtitle">Small teams, big impact</h3><div class="vbody-wrap"><p class="vbody">At CashKaro, you get to embrace your individuality instead of feeling lost amidst a large team.</p></div></div>
+        <button class="vgo" type="button" aria-expanded="false" aria-label="Read more"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="v1-art"><div class="v1-art-in"><img src="assets/727372a6974e65e9.webp" alt=""><span></span></div></div>
+      </article>
+
+      <article class="vcard vcard-2">
+        <div class="vtext"><h3 class="vtitle">Employee experience</h3><div class="vbody-wrap"><p class="vbody">We have amazing learning sessions and annual holiday parties that make life at CashKaro so much fun.</p></div></div>
+        <button class="vgo" type="button" aria-expanded="false" aria-label="Read more"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="v2-art"><img src="assets/employee-experience-stars.webp" alt=""></div>
+      </article>
+
+      <article class="vcard vcard-3">
+        <div class="vtext"><h3 class="vtitle">Clear goals</h3><div class="vbody-wrap"><p class="vbody">Clear targets, honest feedback and a real path to grow, so you always know where you are going.</p></div></div>
+        <button class="vgo" type="button" aria-expanded="false" aria-label="Read more"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="v3-art"><img src="assets/4aaf3dd499d2ab39.webp" alt=""></div>
+      </article>
+
+      <article class="vcard vcard-4">
+        <div class="vtext"><h3 class="vtitle">An Environment for Innovation</h3><div class="vbody-wrap"><p class="vbody">We create a culture for innovation by giving an employee the prowess to create, make and innovate.</p></div><button class="vgo" type="button" aria-expanded="false" aria-label="Read more"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div class="v4-art"><div class="v4-art-in"><img src="assets/494ff4a0c83f7216.webp" alt=""></div></div>
+      </article>
+      </div>
+    </div>
+
     <!-- Our team -->
-    <div class="team">
+    <div class="team" id="team">
       <img class="dotfield" src="assets/6cd15036c993efed.svg" alt="">
       <div class="sec-header team-header">
         <h2 class="h44">Different minds. One big team.</h2>
@@ -96,7 +144,7 @@
     </div>
 
     <!-- Let's begin the Journey -->
-    <div class="journey-img"><img src="assets/d575535df80b3a76.png" alt="A group of smiling young people under a blue sky"><span></span></div>
+    <div class="journey-img"><img src="assets/journey-diwali.jpg" alt="The CashKaro team together at the office Diwali celebration"><span></span></div>
     <div class="journey-fade"></div>
     <div class="journey">
       <h2 class="h88">Let’s begin the <span class="blue">Journey</span></h2>
@@ -117,23 +165,24 @@
   </section>
 
   <!-- ============ HERO (y 0) ============ -->
-  <section class="hero-bg" data-node="1046:7789">
+  <section class="hero-bg is-office" data-node="1046:7789">
     <div class="hero-clip"><div class="hero-stage">
-      <div class="hero-slide is-on">
-        <video class="hero-video" src="assets/hero-2.mp4" autoplay muted playsinline preload="auto"></video>
+      <div class="hero-slide is-on is-office-slide">
+        <video class="hero-video" src="assets/hero-2.mp4" poster="assets/hero-2-poster.webp" autoplay muted playsinline preload="auto"></video>
       </div>
-      <div class="hero-slide">
-        <video class="hero-video" src="assets/hero-v3.mp4" muted playsinline preload="auto"></video>
+      <div class="hero-slide is-v3-slide">
+        <video class="hero-video" src="assets/hero-v3.mp4" poster="assets/hero-v3-poster.webp" muted playsinline preload="auto"></video>
       </div>
     </div></div>
     <div class="hero-tint"></div>
     <div class="hero-vignette"></div>
+    <div class="hero-grade"></div>
     <div class="hero-fade"></div>
   </section>
 
   <!-- CashKaro logo, top left (1200px PNG made from cashkaro.com vector logo) -->
-  <a class="site-logo" href="https://cashkaro.com" aria-label="CashKaro"><img src="assets/cashkaro-logo-white.png" alt="CashKaro"></a>
-  <nav class="site-nav" aria-label="Main"><a href="https://cashkaro.com/about-us">About Us</a><a href="https://cashkaro.com/help">Help</a></nav>
+  <a class="site-logo" href="https://cashkaro.com" aria-label="CashKaro"><img src="assets/cashkaro-logo-white.webp" alt="CashKaro"></a>
+  <nav class="site-nav" aria-label="Main"><a href="https://cashkaro.com/how-it-works">How It Works</a><a href="#team">Our Team</a><a href="#values">Our Values</a><a href="https://cashkaro.com/testimonials">Testimonials</a><a href="https://cashkaro.com/about-us">About Us</a><a href="https://cashkaro.com/help">Help</a></nav>
 
   <div class="hero" data-node="1046:7794">
     <form class="search" role="search">
@@ -141,9 +190,9 @@
       <button class="search-btn" type="submit"><span class="search-label">Search</span><svg class="search-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
     <div class="hero-copy" aria-live="polite">
-      <div class="hc is-on"><h1 class="hero-title">Join us in making<br>India shop smarter.</h1>
-        <p class="hero-sub">Together, we&rsquo;re turning everyday shopping into meaningful<br>savings and creating a better tomorrow for millions of Indians.</p></div>
-      <div class="hc hc-2" aria-hidden="true"><h2 class="hero-title">We&rsquo;re a team<br>on a mission.</h2>
+      <div class="hc hc-2 is-on"><h1 class="hero-title">We&rsquo;re a team<br>on a mission.</h1>
+        <p class="hero-sub">We&rsquo;re building experiences that help millions of<br>Indians save more and live better.</p></div>
+      <div class="hc" aria-hidden="true"><h2 class="hero-title">We&rsquo;re a team<br>on a mission.</h2>
         <p class="hero-sub">We&rsquo;re building experiences that help millions of<br>Indians save more and live better.</p></div>
     </div>
     <div class="dots light hero-dots" id="heroDots" role="group" aria-label="Choose a video"><span class="dot active" role="button" tabindex="0" aria-label="Video 1"></span><span class="dot" role="button" tabindex="0" aria-label="Video 2"></span><span class="dot" role="button" tabindex="0" aria-label="Video 3"></span></div>
@@ -164,6 +213,7 @@
     <img class="arc" style="left:-580px;top:1299.9px;width:2600px;height:1700px" src="assets/572b6e2513c03fa5.svg" alt="">
 
     <div class="sec-header story-header">
+      <span class="eyebrow"><img src="assets/d3bd8ce6e2cdc9d9.svg" alt="">Our Story</span>
       <h2 class="h88">How it all <span class="blue">began</span></h2>
       <p class="story-intro">The most interesting part of CashKaro's origin story is that it actually started with a honeymoon.</p>
     </div>
@@ -172,7 +222,14 @@
     <div class="tl" id="timeline">
       <div class="tl-track"><div class="tl-fill"></div></div>
     </div>
-    <div class="sp" id="storyPin"></div>
+
+    <!-- v1's stickers (coin, star and most dots removed 2026-12-17: too busy), placed in the margins either side of the timeline -->
+    <div class="tilt" style="left:222.53px;top:299.9px;width:137.462px;height:65.268px"><span class="sticker" style="rotate:10deg;background:#fff;border:1.5px solid #d6dcff;color:#1631ff">#since2009</span></div>
+    <div class="tilt" style="left:1090px;top:211.13px;width:124.78px;height:58.28px"><span class="sticker" style="rotate:-9deg;background:#1631ff;color:#fff">#cashback</span></div>
+    <div class="tilt" style="left:115.13px;top:640px;width:123.98px;height:54.326px"><span class="sticker" style="rotate:7deg;background:#f28b82;color:#fff">#founders</span></div>
+    <div class="tilt" style="left:1185px;top:960px;width:137.462px;height:65.268px"><span class="sticker" style="rotate:-10deg;background:#fff;border:1.5px solid #bfe7ee;color:#1f9aae">London, UK</span></div>
+    <div class="tilt" style="left:110px;top:1640px;width:133.312px;height:57.564px"><span class="sticker" style="rotate:-8deg;background:#edc85b;color:#4a3700">#believers</span></div>
+    <div class="tilt" style="left:1180px;top:2360px;width:152.127px;height:60.208px"><span class="sticker" style="rotate:8deg;background:#6bc48a;color:#fff">#nextchapter</span></div>
   </section>
 
   <!-- ============ FOOTER: the Journey photo above fades into it, on black ============ -->
@@ -180,7 +237,7 @@
     <div class="foot">
       <div class="foot-top">
         <div class="foot-brand">
-          <span class="logo-chip"><img class="logo" src="assets/cashkaro-logo.png" alt="CashKaro" width="623" height="126"></span>
+          <span class="logo-chip"><img class="logo" src="assets/cashkaro-logo.webp" alt="CashKaro" width="623" height="126"></span>
           <div class="foot-social"><a href="#" aria-label="LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v6M8 7.500v.01M12 17v-3.500a2.300 2.300 0 0 1 4.600 0V17M12 11v6"/></svg></a><a href="#" aria-label="Instagram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500v.01"/></svg></a><a href="#" aria-label="X"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></a><a href="#" aria-label="YouTube"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="m10.500 9.500 4 2.500-4 2.500z"/></svg></a></div>
         </div>
         <nav class="foot-groups" aria-label="Footer"><div><h3>About CashKaro</h3><a href="#">About us</a><a href="#">Press</a><a href="#">Blog</a><a href="#">Testimonials</a></div><div><h3>Useful reads</h3><a href="#">Terms and conditions</a><a href="#">Privacy and cookie policy</a><a href="#">Anti-spam policy</a></div><div><h3>Special pages</h3><a href="#">Refer and earn</a><a href="#">Careers</a><a href="#">Become our partner</a></div><div><h3>Connect with us</h3><a href="#">Help</a><a href="#">Contact us</a></div></nav>
@@ -195,9 +252,11 @@
     <text><textPath href="#scPath" textLength="274" lengthAdjust="spacing">SCROLL DOWN • SCROLL DOWN • </textPath></text></svg>
   <svg class="sc-arrow" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
-<script src="main.js?v=role3"></script>
-<script src="search-roll.js?v=3"></script>
-<script src="story-pin.js"></script>
-<script src="text-appear.js"></script>
+<script src="main.js?v=bento1"></script>
+<script src="search-roll.js?v=2"></script>
+<script src="reel.js?v=fan3x"></script>
+<script src="../vswitch.js?v=2"></script>
+<script src="../scrollup.js?v=1"></script>
+<script src="../minds.js?v=2"></script>
 </body>
 </html>

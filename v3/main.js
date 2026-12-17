@@ -32,6 +32,8 @@ function setDot(i) {
 // the old words leave to the left and the new ones arrive from the left.
 const copies = [...document.querySelectorAll(".hero-copy .hc")];
 function setCopy(i) {
+  document.querySelector(".hero-bg")?.classList.toggle("is-office", !!slides[i]?.classList.contains("is-office-slide")); // its own colour grade (from version 1)
+  document.querySelector(".hero-bg")?.classList.toggle("is-v3", !!slides[i]?.classList.contains("is-v3-slide")); // v3's look for the CashKaro-wall clip (from version 1)
   copies.forEach((c, k) => {
     const on = k === i;
     if (!on && c.classList.contains("is-on")) {
@@ -195,7 +197,7 @@ const brands = [
   ["Agoda", "0e18cf8639e4b0b2"], ["Amazon", "5e89a547bce5ec42"], ["Flipkart", "ec3220d9529a8293"], ["Libas", "9cbf5ea328ba93d7"],
 ];
 const brandSet = (hidden) => `<div class="brand-set"${hidden ? ' aria-hidden="true"' : ""}>${brands
-  .map(([n, f]) => `<div class="brand"><img src="assets/${f}.png" alt="${hidden ? "" : n}"></div>`).join("")}</div>`;
+  .map(([n, f]) => `<div class="brand"><img src="assets/${f}.webp" alt="${hidden ? "" : n}"></div>`).join("")}</div>`;
 document.getElementById("brands").innerHTML = `<div class="brand-track">${brandSet(false)}${brandSet(true)}</div>`;
 
 // ---------- Our Story taped cards ----------
@@ -223,57 +225,89 @@ const milestones = [
   { year: "2022", label: "Series C", img: "2022-series-c", caption: "Affle leads a ₹130 crore Series C." },
   { year: "Today", label: "Four products", img: "today", caption: "CashKaro, EarnKaro, BankKaro and CashKaro Stores, built by one team." },
 ];
+const TL_TAPES = ["#f28b82e0", "#6cc5d3e0", "#edc85be0", "#6bc48ae0"]; // v1's tape colours, in turn
 const TL_STEP = 300;                       // vertical step between milestones
 const TL_DOT = 60;                         // dot height from a card top
 const tl = document.getElementById("timeline");
-// Card words appear one after another (rise, unblur) when the milestone switches on.
-const tlWords = (text, from) => text.split(" ").map((w, k) => `<span class="tl-w" style="--wi:${from + k}">${w}</span>`).join(" ");
 tl.insertAdjacentHTML("beforeend", milestones.map((c, i) => {
   const side = i % 2 ? "right" : "left";
+  const tape = TL_TAPES[i % TL_TAPES.length];
   return `
   <div class="tl-item ${side}" style="top:${i * TL_STEP}px">
-    <article class="tl-card">
-      <div class="tl-photo"><img src="assets/tl/${c.img}.jpg" alt="" loading="lazy"></div>
+    <div class="tdots${side === "left" ? " flip" : ""}" aria-hidden="true">
+      <i style="--x:40%;--y:-5%;--s:20px;--c:#f2c94c"></i>
+      <i style="--x:108%;--y:81%;--s:20px;--c:#7b5ea7"></i>
+    </div>
+    <article class="tl-card" style="rotate:${side === "left" ? 2 : -2}deg">
+      <div class="tape-box"><div class="tape" style="background:${tape}"></div></div>
+      <div class="tl-photo"><img src="assets/tl/${c.img}-800.webp" srcset="assets/tl/${c.img}-800.webp 800w, assets/tl/${c.img}-1200.webp 1200w" sizes="(min-width: 2000px) 560px, 400px" width="800" height="429" alt="" decoding="async" fetchpriority="low"></div>
       <div class="tl-text">
-        <p class="tl-year">${c.year}</p>
         <div class="tl-copy">
-          <h3 class="tl-title">${tlWords(c.label, 0)}</h3>
-          <p class="tl-body">${tlWords(c.caption, c.label.split(" ").length + 1)}</p>
+          <h3 class="tl-title">${c.label}</h3>
+          <p class="tl-body">${c.caption}</p>
         </div>
       </div>
     </article>
     <span class="tl-arm"></span>
+    <p class="tl-year${c.year === "Today" ? " now" : ""}">${c.year}</p>
   </div>
   <span class="tl-dot" style="top:${i * TL_STEP + TL_DOT - 10}px"></span>`;
 }).join(""));
-tl.style.height = `${(milestones.length - 1) * TL_STEP + 500}px`;
+tl.style.height = `${(milestones.length - 1) * TL_STEP + 560}px`;
 Object.assign(tl.querySelector(".tl-track").style, { top: `${TL_DOT}px`, height: `${(milestones.length - 1) * TL_STEP}px` }); // first dot to last dot // ends at the last dot
 {
-  // As on the reference: the line fills to two thirds down the screen, with a
-  // glowing head while it is moving; a milestone switches on once the fill
-  // reaches its dot (dot pops orange, card slides in and lifts, photo and year colour).
+  // The tracker (2026-12-17): the fill FOLLOWS the scroll on a spring (eased toward two thirds
+  // down the screen, never jumping), a light runs down the lit line, and a comet head with a
+  // halo leads it. A milestone switches on as the head passes its dot (the dot ripples, the arm
+  // draws out to the card, the photo colours, the year's letters roll in).
+  // Separately, each card APPEARS as it scrolls into view (.seen): it rises out of a blur, the
+  // photo wipes up, the title and text follow, the tape slaps on and the dots pop.
   const track = tl.querySelector(".tl-track"), fill = tl.querySelector(".tl-fill");
+  fill.insertAdjacentHTML("beforeend", '<span class="tl-shine"></span>');
+  track.insertAdjacentHTML("beforeend", '<span class="tl-head"><i></i></span>');
+  const head = track.querySelector(".tl-head");
   const dots = [...tl.querySelectorAll(".tl-dot")], items = [...tl.querySelectorAll(".tl-item")];
+  // the year's letters, each in its own box so they can roll in one after another
+  items.forEach((it) => {
+    const y = it.querySelector(".tl-year");
+    y.setAttribute("aria-label", y.textContent);
+    y.innerHTML = [...y.textContent].map((ch, k) => `<span aria-hidden="true" style="--k:${k}">${ch}</span>`).join("");
+  });
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let ticking = false;
-  const update = () => {
-    ticking = false;
+  // Smooth and cheap (2026-12-17): ONE rect read a frame; the fill is drawn full length and
+  // uncovered by a clip, and the head moves by transform, so nothing re-lays out while it runs.
+  // The follow is time based (the same feel at 60 and 120Hz). A dot lights at its own share of
+  // the line (the dots sit evenly along it), so no per-dot measuring.
+  let cur = 0, target = 0, raf = 0, last = 0, wasOn = -1;
+  const frame = (now = performance.now()) => {
+    raf = 0;
+    const dt = last ? Math.min(64, now - last) : 16; last = now;
     const r = track.getBoundingClientRect();
-    const p = still ? 1 : Math.max(0, Math.min(1, (innerHeight * 0.66 - r.top) / r.height));
-    fill.style.height = `${(p * 100).toFixed(2)}%`;
-    tl.classList.toggle("is-started", p > 0 && p < 1);
-    const reach = r.top + p * r.height;
-    dots.forEach((d, i) => {
-      const dr = d.getBoundingClientRect();
-      const on = reach >= dr.top + dr.height / 2 - 0.5;
-      d.classList.toggle("on", on);
-      items[i].classList.toggle("on", on);
-    });
+    target = still ? 1 : Math.max(0, Math.min(1, (innerHeight * 0.66 - r.top) / r.height));
+    cur = still ? target : cur + (target - cur) * (1 - Math.exp(-dt / 110));
+    if (Math.abs(target - cur) < 0.0003) cur = target;
+    tl.style.setProperty("--p", cur.toFixed(4));
+    head.style.transform = `translate3d(0,${(cur * track.offsetHeight).toFixed(2)}px,0)`; // the track's own px: the page is zoomed to the window
+    tl.classList.toggle("is-started", cur > 0.001 && cur < 0.999);
+    tl.classList.toggle("is-moving", Math.abs(target - cur) > 0.002);
+    const lit = Math.floor(cur * (items.length - 1) + 0.002);
+    if (lit !== wasOn) {
+      wasOn = lit;
+      items.forEach((it, i) => { const on = i <= lit && cur > 0; it.classList.toggle("on", on); dots[i].classList.toggle("on", on); });
+    }
+    if (cur !== target) raf = requestAnimationFrame(frame); else last = 0;
   };
-  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener("scroll", ask, { passive: true });
   addEventListener("resize", ask);
-  update();
+  frame();
+  if (still) items.forEach((it) => it.classList.add("seen"));
+  else {
+    const seen = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -10% 0px" });
+    items.forEach((it) => seen.observe(it));
+  }
 }
 
 // ---------- Team cards ----------
@@ -309,7 +343,7 @@ const team = [
         <p class="ts-quote"><span class="ts-qmark" aria-hidden="true">&ldquo;</span>${t.quote.replace(/"$/, "")}</p>
         <p class="ts-role">${t.role}</p>
       </div></div>
-      <div class="ts-photo"><img src="assets/${t.img}.png" alt="" draggable="false"></div>`;
+      <div class="ts-photo"><img src="assets/${t.img}.webp" alt="" draggable="false"></div>`;
     el.addEventListener("click", () => { if (moved) return; const d = off(k); if (d) go(cur + d); });
     stage.appendChild(el);
     return el;
@@ -365,7 +399,31 @@ const team = [
 // enter together are staggered so they arrive one after another.
 const storyEl = document.querySelector(".story");
 const mark = (sel, cls) => storyEl.querySelectorAll(sel).forEach((el) => el.classList.add(...cls));
-[".hashtag", ".story-header > *"].forEach((s) => mark(s, ["rv"]));
+mark(".hashtag", ["rv"]);
+{
+  const hdr = storyEl.querySelector(".story-header"), h = hdr.querySelector(".h88");
+  let n = 0;
+  const wrap = (node) => [...node.childNodes].forEach((c) => {
+    if (c.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.append(w); return; }
+        const sp = document.createElement("span"); sp.className = "sw"; sp.style.setProperty("--k", n++);
+        sp.innerHTML = `<span>${w}</span>`; frag.append(sp);
+      });
+      c.replaceWith(frag);
+    } else wrap(c);
+  });
+  wrap(h);
+  hdr.style.setProperty("--words", n);
+  hdr.classList.add("sh");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) hdr.classList.add("in");
+  else {
+    const hio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { hdr.classList.add("in"); hio.disconnect(); } }, { rootMargin: "0px 0px -15% 0px" });
+    hio.observe(hdr);
+  }
+}
 mark(":scope > .tilt", ["rv", "pop"]);
 const io = new IntersectionObserver((entries) => {
   entries.filter((e) => e.isIntersecting).forEach((e, i) => {
@@ -426,6 +484,20 @@ if (started) watchCards(); else onReady.push(watchCards);
       }), { threshold: 0.2 });
       items.forEach((el) => io.observe(el));
     }
+    // the heading and line arrive word by word: each heading word rises out of its own mask
+    // as its blur clears; the line's words then fade up from a blur (styles.css "type in")
+    const split = (el, cls, from) => {
+      let i = from;
+      el.innerHTML = el.innerHTML.split(/(<br>)/).map((part) => part === "<br>" ? part :
+        part.split(" ").filter(Boolean).map((w) => `<span class="${cls}"><span style="--i:${i++}">${w}</span></span>`).join(" ")).join("");
+      return i;
+    };
+    const head = crew.querySelector(".crew-h"), line = crew.querySelector(".crew-line");
+    if (head) { const n = split(head, "tw", 0); head.style.setProperty("--n", n); }
+    if (line) split(line, "tl-w", 0);
+    // the stickers round the heading pop in once the heading is seen
+    const icsIo = new IntersectionObserver(([en]) => { if (en.isIntersecting) { crew.classList.add("ics-in"); icsIo.disconnect(); } }, { threshold: 0.25 });
+    icsIo.observe(crew.querySelector(".crew-h"));
     const box = crew.querySelector("[data-counts]");
     const nums = [...box.querySelectorAll("[data-count]")];
     if (!still) {
@@ -449,48 +521,6 @@ if (started) watchCards(); else onReady.push(watchCards);
   }
 }
 
-// ---------- Our team: the photo carousel turns every few seconds ----------
-// Each slide is placed by its distance from the current one: 0 in the centre at full size and in colour,
-// ±1 beside it at 72% in black and white, further ones off the page. A slide that wraps round jumps without a transition.
-{
-  const stage = document.getElementById("crewStage");
-  if (stage) {
-    const slides = [...stage.querySelectorAll(".crew-slide")];
-    const N = slides.length, SIDE = 0.72, GAP = 24, EVERY = 3800;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let cur = 0, last = slides.map(() => null);
-    const place = () => {
-      const W = stage.offsetWidth || 1240, sw = W * SIDE, d1 = W / 2 + GAP + sw / 2;
-      slides.forEach((s, i) => {
-        let p = (((i - cur) % N) + N) % N;
-        if (p > N / 2) p -= N;
-        const a = Math.abs(p);
-        const x = a === 0 ? 0 : Math.sign(p) * (d1 + (a - 1) * (sw + GAP));
-        const jump = last[i] !== null && Math.abs(p - last[i]) > 1;
-        if (jump) s.classList.add("jump");
-        s.style.setProperty("--x", (x / W * 100) + "%");
-        s.style.setProperty("--k", a === 0 ? 1 : SIDE);
-        s.style.setProperty("--g", a === 0 ? 0 : 1);
-        s.style.zIndex = a === 0 ? 2 : 1;
-        s.setAttribute("aria-hidden", a === 0 ? "false" : "true");
-        if (jump) { void s.offsetWidth; s.classList.remove("jump"); }
-        last[i] = p;
-      });
-    };
-    place();
-    addEventListener("resize", place);
-    let timer = 0, seen = false;
-    const tick = () => { if (seen && !document.hidden) { cur = (cur + 1) % N; place(); } };
-    const start = () => { clearInterval(timer); if (!still && N > 1) timer = setInterval(tick, EVERY); };
-    new IntersectionObserver(([en]) => { seen = en.isIntersecting; }, { threshold: 0.1 }).observe(stage);
-    start();
-    // the left and right buttons: one step either way, and the auto turn waits a full beat after a press
-    document.querySelectorAll("[data-crew-go]").forEach((b) => b.addEventListener("click", () => {
-      cur = (cur + Number(b.dataset.crewGo) + N) % N; place(); start();
-    }));
-  }
-}
-
 // Our Team: the blue panel rises in, then the eyebrow, title, line and the cards.
 {
   const panel = document.querySelector(".team");
@@ -509,9 +539,206 @@ if (started) watchCards(); else onReady.push(watchCards);
     // later card changes animate their text straight away
     setTimeout(() => panel.style.setProperty("--in-at", "0s"), (at + 1.6) * 1000);
     io.disconnect();
-  }, { rootMargin: "0px 0px 10% 0px" }); // starts just before it enters, so it is never seen empty
+  }, { rootMargin: "0px 0px -15% 0px" });
   io.observe(panel);
 }
+
+// Journey section: appear when it scrolls in, then the photo's slow zoom.
+{
+  const parts = [document.querySelector(".journey"), document.querySelector(".journey-img")];
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    parts.forEach(el => el.classList.add("in"));
+    io.disconnect();
+  }, { threshold: 0.2 });
+  io.observe(parts[1]);
+}
+
+// Over the hero the pointer becomes a "scroll down" badge; a click scrolls on.
+if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  const cur = document.getElementById("scrollCursor");
+  const zone = document.querySelector(".hero-clip");
+  const skip = ".search, .job, .hero-dots, a, button, input";
+  let x = 0, y = 0, cx = 0, cy = 0, on = false, raf = 0;
+  const follow = () => {
+    cx += (x - cx) * 0.25; cy += (y - cy) * 0.25;
+    cur.style.translate = `${cx}px ${cy}px`;
+    raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(follow) : 0;
+  };
+  const inZone = (e) => {
+    const r = zone.getBoundingClientRect();
+    return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
+      && !(e.target instanceof Element && e.target.closest(skip));
+  };
+  const set = (v, e) => {
+    if (v && !on) { cx = x = e.clientX; cy = y = e.clientY; cur.style.translate = `${cx}px ${cy}px`; }
+    on = v; cur.classList.toggle("on", v); zone.closest(".hero-bg").classList.toggle("hide-cursor", v);
+    document.querySelector(".hero").classList.toggle("hide-cursor", v);
+  };
+  addEventListener("pointermove", (e) => {
+    const v = inZone(e); if (v !== on) set(v, e);
+    x = e.clientX; y = e.clientY; if (on && !raf) raf = requestAnimationFrame(follow);
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => on && set(false));
+  addEventListener("scroll", () => { if (on) { const r = zone.getBoundingClientRect(); if (y > r.bottom) set(false); } }, { passive: true });
+  addEventListener("pointerdown", (e) => { if (on && inZone(e)) cur.classList.add("press"); });
+  addEventListener("pointerup", () => cur.classList.remove("press"));
+  addEventListener("click", (e) => {
+    if (!on || !inZone(e)) return;
+    const top = document.querySelector(".jobs").getBoundingClientRect().top + scrollY - 40;
+    scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  });
+}
+
+// ---------- We love what we do: the header lines, then the four tiles, rise in ----------
+{
+  const values = document.querySelector(".values");
+  if (values && "IntersectionObserver" in window) {
+    const head = [...values.querySelectorAll(".values-header > *")];
+    const vcards = [...values.querySelectorAll(".bento > .vcard")];
+    head.forEach((el) => el.classList.add("rv"));
+    vcards.forEach((el) => el.classList.add("vrv"));
+    const vio = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+        e.target.style.setProperty("--d", `${i * 0.12}s`);
+        e.target.classList.add("in");
+        vio.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    head.forEach((el) => vio.observe(el));
+    // the bento arrives as one piece, its cards in reading order (tall left, the two wide, tall right)
+    const bento = values.querySelector(".bento");
+    if (bento) {
+      const bio = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        vcards.forEach((el, i) => { el.style.setProperty("--d", `${i * 0.12}s`); el.classList.add("in"); });
+        bio.disconnect();
+      }, { rootMargin: "0px 0px -18% 0px" });
+      bio.observe(bento);
+    }
+  }
+}
+
+// ---------- values bento (as V1): the arrow opens a card's copy, and closes it again ----------
+document.querySelectorAll(".bento .vgo").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const card = btn.closest(".vcard");
+    const open = card.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Show less" : "Read more");
+  });
+});
+
+// ---------- Our team photo: one picture breaks into pixels, five assemble as a bento ----------
+// The swap loops while the photo is on screen: one (HOLD) → dissolve → bento (HOLD) → dissolve → one.
+// Each pixel of the outgoing state drifts up, shrinks and fades on a noisy left-to-right wave;
+// the incoming state's pixels pop in on the same wave, slightly behind. Paused off screen.
+{
+  const box = document.querySelector(".crew-swap");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (box) {
+    const canvas = box.querySelector(".cs-px");
+    const ctx = canvas.getContext("2d");
+    const one = box.querySelector(".cs-one img");
+    const tiles = [...box.querySelectorAll(".cs-t")];
+    const HOLD_ONE = 3200, HOLD_BENTO = 5200, DUR = 1500, CELL = 14, R = 16;
+    let W = 0, H = 0, dpr = 1, frames = null, cells = [], state = "one", timer = 0, visible = false, raf = 0;
+
+    const loaded = (img) => img.complete && img.naturalWidth ? Promise.resolve() : img.decode().catch(() => {});
+    const cover = (c, img, x, y, w, h) => {
+      const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const sw = w / s, sh = h / s;
+      const [px, py] = getComputedStyle(img).objectPosition.split(" ").map((v) => (parseFloat(v) || 50) / 100); // honour the CSS crop
+      c.drawImage(img, (img.naturalWidth - sw) * px, (img.naturalHeight - sh) * py, sw, sh, x, y, w, h);
+    };
+    const paint = (draw) => {
+      const c = document.createElement("canvas");
+      c.width = W * dpr; c.height = H * dpr;
+      const x = c.getContext("2d"); x.scale(dpr, dpr); draw(x);
+      return c;
+    };
+    // the two resting states, painted at the stage's size from the DOM's own layout
+    const build = () => {
+      W = box.offsetWidth; H = box.offsetHeight; dpr = Math.min(2, Math.max(1.5, devicePixelRatio || 1));
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      const A = paint((x) => { x.beginPath(); x.roundRect(0, 0, W, H, R); x.clip(); cover(x, one, 0, 0, W, H); });
+      const B = paint((x) => tiles.forEach((t) => {
+        x.save(); x.beginPath(); x.roundRect(t.offsetLeft, t.offsetTop, t.offsetWidth, t.offsetHeight, R); x.clip();
+        cover(x, t.querySelector("img"), t.offsetLeft, t.offsetTop, t.offsetWidth, t.offsetHeight); x.restore();
+      }));
+      frames = { one: A, bento: B };
+      cells = [];
+      for (let y = 0; y < H; y += CELL) for (let x = 0; x < W; x += CELL) {
+        const wave = x / W * 0.55 + (1 - y / H) * 0.1 + Math.random() * 0.35; // 0..1, left first
+        cells.push({ x, y, t: wave, dx: (Math.random() - 0.5) * 30, dy: -20 - Math.random() * 50 });
+      }
+    };
+
+    const ease = (p) => 1 - Math.pow(1 - p, 3);
+    const play = (from, to) => new Promise((done) => {
+      const A = frames[from], B = frames[to], t0 = performance.now(), d = dpr;
+      box.dataset.state = "moving";
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / DUR);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const c of cells) {
+          // outgoing pixel: leaves over a 0.32 slice of the timeline starting at its wave
+          const o = Math.min(1, Math.max(0, (p * 1.45 - c.t * 1.0) / 0.32));
+          if (o < 1) {
+            const k = ease(o), s = CELL * (1 - k * 0.85);
+            ctx.globalAlpha = 1 - k;
+            ctx.drawImage(A, c.x * d, c.y * d, CELL * d, CELL * d,
+              (c.x + (CELL - s) / 2 + c.dx * k) * d, (c.y + (CELL - s) / 2 + c.dy * k) * d, (s + 0.6) * d, (s + 0.6) * d);
+          }
+          // incoming pixel: arrives 0.18 behind on the same wave, growing from a dot
+          const i = Math.min(1, Math.max(0, (p * 1.45 - c.t * 1.0 - 0.18) / 0.27));
+          if (i > 0) {
+            const k = ease(i), s = CELL * (0.3 + k * 0.7);
+            ctx.globalAlpha = Math.min(1, k * 1.8);
+            ctx.drawImage(B, c.x * d, c.y * d, CELL * d, CELL * d,
+              (c.x + (CELL - s) / 2) * d, (c.y + (CELL - s) / 2 + (1 - k) * 10) * d, (s + 0.6) * d, (s + 0.6) * d);
+          }
+        }
+        ctx.globalAlpha = 1;
+        if (p < 1) raf = requestAnimationFrame(step);
+        else { box.dataset.state = to; ctx.clearRect(0, 0, canvas.width, canvas.height); done(); }
+      };
+      raf = requestAnimationFrame(step);
+    });
+
+    const next = () => {
+      clearTimeout(timer);
+      if (!visible) return;
+      timer = setTimeout(async () => {
+        if (!visible) return;
+        const to = state === "one" ? "bento" : "one";
+        if (!frames || W !== box.offsetWidth) build();
+        await play(state, to);
+        state = to;
+        next();
+      }, state === "one" ? HOLD_ONE : HOLD_BENTO);
+    };
+
+    if (!still) {
+      Promise.all([one, ...tiles.map((t) => t.querySelector("img"))].map((img) => { img.loading = "eager"; return loaded(img); }))
+        .then(() => {
+          new IntersectionObserver(([en]) => {
+            visible = en.isIntersecting;
+            if (visible) next(); else clearTimeout(timer);
+          }, { threshold: 0.4 }).observe(box);
+          addEventListener("resize", () => { frames = null; });
+        });
+    }
+  }
+}
+
+// ---------- Search bars go to the job list, carrying what was typed ----------
+document.querySelectorAll("form.search").forEach((f) => f.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = f.querySelector("input").value.trim();
+  location.href = q ? `jobs.html?q=${encodeURIComponent(q)}` : "jobs.html";
+}));
+
 
 // Our Team: grows in as it arrives, then shrinks as it leaves.
 // Coming in: from 50%, corners rounded, when its top meets the foot of the screen to the full
@@ -586,76 +813,3 @@ if (started) watchCards(); else onReady.push(watchCards);
     }
   }
 }
-
-// Journey section: appear when it scrolls in, then the photo's slow zoom.
-{
-  const parts = [document.querySelector(".journey"), document.querySelector(".journey-img")];
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    parts.forEach(el => el.classList.add("in"));
-    io.disconnect();
-  }, { threshold: 0.2 });
-  io.observe(parts[1]);
-}
-
-// Over the hero the pointer becomes a "scroll down" badge; a click scrolls on.
-if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
-  const cur = document.getElementById("scrollCursor");
-  const zone = document.querySelector(".hero-clip");
-  const skip = ".search, .job, .hero-dots, a, button, input";
-  let x = 0, y = 0, cx = 0, cy = 0, on = false, raf = 0;
-  const follow = () => {
-    cx += (x - cx) * 0.25; cy += (y - cy) * 0.25;
-    cur.style.translate = `${cx}px ${cy}px`;
-    raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(follow) : 0;
-  };
-  const inZone = (e) => {
-    const r = zone.getBoundingClientRect();
-    return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
-      && !(e.target instanceof Element && e.target.closest(skip));
-  };
-  const set = (v, e) => {
-    if (v && !on) { cx = x = e.clientX; cy = y = e.clientY; cur.style.translate = `${cx}px ${cy}px`; }
-    on = v; cur.classList.toggle("on", v); zone.closest(".hero-bg").classList.toggle("hide-cursor", v);
-    document.querySelector(".hero").classList.toggle("hide-cursor", v);
-  };
-  addEventListener("pointermove", (e) => {
-    const v = inZone(e); if (v !== on) set(v, e);
-    x = e.clientX; y = e.clientY; if (on && !raf) raf = requestAnimationFrame(follow);
-  }, { passive: true });
-  document.addEventListener("pointerleave", () => on && set(false));
-  addEventListener("scroll", () => { if (on) { const r = zone.getBoundingClientRect(); if (y > r.bottom) set(false); } }, { passive: true });
-  addEventListener("pointerdown", (e) => { if (on && inZone(e)) cur.classList.add("press"); });
-  addEventListener("pointerup", () => cur.classList.remove("press"));
-  addEventListener("click", (e) => {
-    if (!on || !inZone(e)) return;
-    const top = document.querySelector(".jobs").getBoundingClientRect().top + scrollY - 40;
-    scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
-  });
-}
-
-// ---------- We love what we do: the header lines, then the four tiles, rise in ----------
-{
-  const values = document.querySelector(".values");
-  if (values && "IntersectionObserver" in window) {
-    const head = [...values.querySelectorAll(".values-header > *")];
-    const vcards = [...values.querySelectorAll(".vrow > .vitem")];
-    head.forEach((el) => el.classList.add("rv"));
-    vcards.forEach((el) => el.classList.add("vrv"));
-    const vio = new IntersectionObserver((entries) => {
-      entries.filter((e) => e.isIntersecting).forEach((e, i) => {
-        e.target.style.setProperty("--d", `${i * 0.12}s`);
-        e.target.classList.add("in");
-        vio.unobserve(e.target);
-      });
-    }, { rootMargin: "0px 0px -12% 0px" });
-    [...head, ...vcards].forEach((el) => vio.observe(el));
-  }
-}
-
-// ---------- Search bars go to the job list, carrying what was typed ----------
-document.querySelectorAll("form.search").forEach((f) => f.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const q = f.querySelector("input").value.trim();
-  location.href = q ? `jobs.html?q=${encodeURIComponent(q)}` : "jobs.html";
-}));
