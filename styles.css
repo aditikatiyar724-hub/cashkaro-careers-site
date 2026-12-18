@@ -1031,3 +1031,6 @@ a,button{cursor:pointer}
 .tdots i{opacity:1;background:color-mix(in srgb,var(--c) 85%,#ecf3ff)}
 .tdot-arc{opacity:1}
 .tdot-arc path{stroke:color-mix(in srgb,#cfdde0 85%,#ecf3ff)}
+/* 2026-12-18: the story photos 25% taller (176 → 220px) */
+.tphoto{height:220px}
+.tphoto img{height:232px}
