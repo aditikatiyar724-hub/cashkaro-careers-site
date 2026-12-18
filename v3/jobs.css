@@ -102,7 +102,7 @@
 /* 2026-12-17: job description v2 (Figma Career-page 1113:9088). No blue header: the page starts on a
    pale blue wash, Back at the top left, and the role sits on a blue card beside the copy. */
 /* overflow clip, not hidden: hidden makes the page a scroll box and the sticky bar and card stop sticking */
-.page.sub.jd-page{overflow:clip;background:linear-gradient(180deg,#cef 0,#fff 823px) no-repeat,#fff}
+.page.sub.jd-page{overflow:clip;background:#fff}
 .jd-layout{display:flex;gap:32px;align-items:flex-start;width:1277.53px;margin:16px auto 0}
 .jd-card{position:sticky;top:152px;z-index:6;flex:none;width:387px;height:462px;border-radius:24px;overflow:hidden;isolation:isolate;
   background:linear-gradient(180deg,#0099da -13.04%,#1731f7 100%)}
@@ -136,3 +136,12 @@
 .jd-page .jd-apply-top::before{background:radial-gradient(150px 40px at 80px 40px,#1631f9 0%,#2f47fb 25%,#485efc 50%,#6174fe 75%,#7b8aff 100%)}
 .jd-page .jd-apply-top svg{right:14px;width:16px;height:16px;margin-top:-8px}
 .jd-page .jd-apply-top:hover span{transform:translateX(-9px)}
+
+/* 2026-12-18: the role's icon on the blue card, all white: the outer circle at 10%, the inner at 40%. */
+.jd-avatar{background:rgb(255 255 255/.1);border-color:rgb(255 255 255/.1)}
+.jd-avatar::after{background:rgb(255 255 255/.4)}
+.jd-avatar svg{color:#fff}
+/* 2026-12-18: 8px more under the icon, and the experience line lowered so its baseline sits as far
+   from the card's foot (45.94px) as the icon's top sits from the card's top. */
+.jd-avatar{margin-bottom:8px}
+.jd-exp{top:401.07px}

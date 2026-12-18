@@ -119,6 +119,9 @@ const jd = document.getElementById("jdHead");
 if (jd) {
   const j = JOBS.find((x) => slug(x.role) === params.get("role"));
   document.body.dataset.visual = j ? (j.visual || j.icon) : "server";
+  // The role's icon, in the same circle as its card on the list.
+  const av = jd.querySelector(".jd-avatar svg");
+  if (av) av.innerHTML = ICON[j ? j.icon : "server"];
   if (j) {
     jd.querySelector(".jd-cat").textContent = j.team;
     jd.querySelector(".jd-title").textContent = j.role;

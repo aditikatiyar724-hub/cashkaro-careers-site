@@ -1,0 +1,211 @@
+/* V1 team section = V2's (2026-12-18): "Where the work feels like play", pinned while the
+   rewind reel (reel.js) runs, then the drifting photo wall. Rules copied from v2/styles.css;
+   only the offsets at the end are V1's own (V1 keeps --minds-h 1405px). */
+.crew{left:100px;top:112px;width:1240px;text-align:center;
+  --c-ink:#0e1430;--c-ink-2:#3a4058;--c-grey:#5b6072;--c-orange:#f07431;--c-blue:#2f3c98;--c-ease:cubic-bezier(.22,1,.36,1)}
+.crew-h{margin-top:16px;font-weight:800;font-size:64px;line-height:1.1;letter-spacing:-.035em;color:var(--c-ink)}
+.crew-line{margin-top:20px;font-weight:500;font-size:20px;line-height:1.5;color:var(--c-grey)}
+.js .crew [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity 380ms var(--c-ease),transform 380ms var(--c-ease);transition-delay:calc(var(--i,0) * 70ms)}
+.js .crew [data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .crew [data-reveal]{opacity:1;transform:none;transition:none}}
+.crew{left:0;top:0;width:1440px;height:1140px;padding-top:96px;background:#fff;border-radius:0;overflow:hidden;
+  --c-ink:#0f1424;--c-grey:#7a7f8c}
+.crew .crew-h{margin-top:0;font-weight:700;font-size:70.4px;line-height:1.05;letter-spacing:-2.82px}
+.crew .crew-line{margin-top:24px;font-weight:400;font-size:17.6px;line-height:1.6}
+.crew-h,.crew-line,.crew-nav{position:relative;z-index:3}
+.reel{position:relative;z-index:1;margin-top:20px;width:1440px;height:640px}
+.reel>*{position:absolute;inset:0;width:100%;height:100%}
+.reel-grid{inset:-120px 0;height:auto;
+  background:linear-gradient(#0f14240b 1px,transparent 1px) 0 0/100% 160px,linear-gradient(90deg,#0f14240b 1px,transparent 1px) 0 0/180px 100%;
+  -webkit-mask:radial-gradient(62% 48% at 50% 50%,#000 25%,transparent 72%);mask:radial-gradient(62% 48% at 50% 50%,#000 25%,transparent 72%);
+  transform:perspective(900px) rotateX(18deg);transform-origin:50% 60%}
+.reel-c,.reel-glow{top:-170px;height:940px}
+.reel-glow{filter:blur(40px);opacity:.14}
+.reel-c,.reel-glow{-webkit-mask:linear-gradient(#000 calc(100% - 200px),transparent calc(100% - 60px));mask:linear-gradient(#000 calc(100% - 200px),transparent calc(100% - 60px))}
+.crew-nav{margin-top:24px}
+
+/* Stickers round the team heading (the main page's V2 set): they pop in after the heading and drift on their own phase */
+.crew-ics{position:absolute;left:0;top:0;width:1440px;height:0;z-index:0;pointer-events:none}  /* behind the reel (z 1): a sticker never sits on a photo */
+.ci{position:absolute;translate:-50% -50%;display:block}
+.ci-in{display:flex;align-items:center;justify-content:center;animation:ciDrift 6s ease-in-out infinite;animation-delay:calc(var(--k) * -1.3s)}
+.ci-dot{display:block;border-radius:50%}
+.ci-tape{display:block;width:26px;height:58px;border-radius:4px;background:#f28b82;opacity:.85}
+@keyframes ciDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.js .crew:not(.ics-in) .ci{opacity:0}
+.crew.ics-in .ci{animation:ciIn .8s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(.45s + var(--k) * 80ms)}
+@keyframes ciIn{from{opacity:0;scale:.4;filter:blur(6px)}}
+@media (prefers-reduced-motion:reduce){.ci-in{animation:none}.js .crew:not(.ics-in) .ci{opacity:1}.crew.ics-in .ci{animation:none}}
+
+/* View Gallery: the main page's V1 button (solid blue pill, white disc with the arrow, a blue glow beneath) */
+.crew-cta{display:inline-flex;align-items:center;gap:14px;height:60px;box-sizing:border-box;padding:8px 8px 8px 26px;
+  border-radius:999px;background:#1631ff;color:#fff;font-weight:600;font-size:17px;line-height:1;text-decoration:none;white-space:nowrap;
+  box-shadow:0 14px 30px -10px rgba(22,49,255,.45);transition:background-color .25s ease}
+.crew-cta-arrow{width:44px;height:44px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.crew-cta-arrow img{width:18px;height:18px}
+.crew-cta:hover{background:#0e22d6}
+.crew-cta:hover .crew-cta-arrow{transform:translateX(3px) rotate(-45deg)}
+.crew-cta:focus-visible{outline:2px solid #1631ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.crew-cta,.crew-cta-arrow{transition:none}}
+
+/* the section is a pinned track; everything under it in .events, the footer and the page move down by --crew-x */
+.page{--fh:calc(100vh / var(--s,1));--pin-d:2300px;--crew-gap:81px;--crew-x:calc(var(--fh) + var(--pin-d) - 1140px + var(--crew-gap));
+  height:calc(8577px + var(--minds-h) + var(--crew-x))}
+.events{height:calc(4060px + var(--minds-h) + var(--crew-x))}
+.footer{top:calc(8205px + var(--minds-h) + var(--crew-x))}
+.minds{top:calc(1175px + var(--crew-x))}
+.values{top:calc(1175px + var(--minds-h) + var(--crew-x))}
+.team{top:calc(2197px + var(--minds-h) + var(--crew-x))}
+.journey-img,.journey-fade{top:calc(3202.883px + var(--minds-h) + var(--crew-x))}
+.journey{top:calc(3267.41px + var(--minds-h) + var(--crew-x))}
+.crew{height:calc(var(--fh) + var(--pin-d));padding-top:0;overflow:clip}
+.crew-pin{position:sticky;top:0;height:var(--fh);min-height:760px;padding-top:52px;overflow:clip;overflow-clip-margin:60px}  /* 60px of room so a sticker near the top edge is never cut */
+.crew-pin .crew-ics{top:-44px}
+.crew-pin .reel{position:absolute;left:0;top:250px;margin:0}
+.crew-pin .crew-nav{position:absolute;left:0;right:0;bottom:64px;margin:0}  /* the frame clips; 64px leaves the CTA its whole shadow */
+
+/* Type in: the team heading's words rise out of their own masks as the blur clears (the main page's
+   V2 heading), then the line's words fade up from a blur, one after another; played with .ics-in */
+.tw{display:inline-block;overflow:clip;overflow-clip-margin:.2em;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.tw>span,.tl-w>span{display:inline-block}
+.tl-w{display:inline-block}
+.js .crew:not(.ics-in) .tw>span,.js .crew:not(.ics-in) .tl-w>span{opacity:0}
+.crew.ics-in .tw>span{animation:twRise 1s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i) * 80ms)}
+.crew.ics-in .tl-w>span{animation:twSoft .8s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(.45s + var(--i) * 40ms)}
+@keyframes twRise{from{opacity:0;translate:0 105%;rotate:6deg;filter:blur(8px)}}
+@keyframes twSoft{from{opacity:0;translate:0 .5em;filter:blur(8px)}}
+@media (prefers-reduced-motion:reduce){.js .crew:not(.ics-in) .tw>span,.js .crew:not(.ics-in) .tl-w>span{opacity:1}.crew.ics-in .tw>span,.crew.ics-in .tl-w>span{animation:none}}
+
+/* The photo wall: once the reel has finished, three rows of photos rise in on their own (not on scroll)
+   and drift sideways for as long as it is open, the middle row the other way. Each track holds its row
+   twice and runs -50%, so the loop has no seam. reel.js adds .in; paused while closed. */
+.fan{position:absolute;left:0;top:0;width:1440px;height:100%;z-index:2;pointer-events:none;--wy:324px;--th:224.25px;--tw:312px;--gap:8px}
+.wall-row{position:absolute;left:0;width:1440px;height:var(--th);overflow:hidden;opacity:0;translate:0 24px;
+  transition:opacity .5s ease,translate .7s cubic-bezier(.22,1,.36,1)}
+.wall-r1{top:var(--wy)}
+.wall-r2{top:calc(var(--wy) + var(--th) + var(--gap))}
+.wall-r3{top:calc(var(--wy) + 2 * (var(--th) + var(--gap)))}
+.fan.in .wall-row{opacity:1;translate:0 0}
+.fan.in .wall-r2{transition-delay:.1s}
+.fan.in .wall-r3{transition-delay:.2s}
+.wall-track{display:flex;gap:var(--gap);width:max-content;padding-right:var(--gap);animation:wallRun var(--dur,44s) linear infinite;animation-play-state:paused}
+.wall-r1 .wall-track{--dur:125s;margin-left:-60px}
+.wall-r2 .wall-track{--dur:110s;animation-direction:reverse;margin-left:-130px}
+.wall-r3 .wall-track{--dur:136s;margin-left:-20px}
+.fan.in .wall-track{animation-play-state:running}
+@keyframes wallRun{to{transform:translateX(-50%)}}
+.wt{flex:none;margin:0;width:var(--tw);height:var(--th);border-radius:10px;overflow:hidden;background:#eceef4}
+.wt img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){.wall-track{animation:none}.wall-row{transition:none}}
+
+/* the wall's rows are taller than the room under the text, so once the wall opens the scroll carries the
+   heading, subheading, stickers and wall up together (reel.js sets --lift); the heading may leave the top */
+.crew-pin .crew-ics,.crew-pin .crew-h,.crew-pin .crew-line,.crew-pin .fan{translate:0 calc(var(--lift,0) * -1px)}
+/* the wall prints in black and white; a photo takes its colour back under the pointer */
+.wt img{filter:grayscale(1);transition:filter .45s cubic-bezier(.22,1,.36,1)}
+.fan.in .wt{pointer-events:auto}
+.wt:hover img{filter:none}
+.crew-pin .crew-ics,.crew-pin .crew-h,.crew-pin .crew-line{opacity:clamp(0, calc(1 - var(--lift,0) / 220), 1)}
+/* 60px of clear space between Our Story's foot (it overlaps .events by 28px) and the topmost sticker:
+   the section sits --crew-gap lower, and everything under it moves down by the same (in --crew-x) */
+.crew{top:var(--crew-gap)}
+/* The photo wall arrives softly (2026-12-18): a slow fade and a long, gentle rise with a slight
+   settle in scale, the rows one after another; on the way back up it simply fades away. */
+.wall-row{opacity:0;translate:0 56px;scale:.985;transform-origin:50% 0;
+  transition:opacity .6s ease,translate .6s ease,scale .6s ease}
+.fan.in .wall-row{opacity:1;translate:0 0;scale:1;
+  transition:opacity 1.3s cubic-bezier(.33,0,.2,1),translate 1.8s cubic-bezier(.16,1,.3,1),scale 1.8s cubic-bezier(.16,1,.3,1)}
+.fan.in .wall-r2{transition-delay:.22s}
+.fan.in .wall-r3{transition-delay:.44s}
+@media (prefers-reduced-motion:reduce){.wall-row,.fan.in .wall-row{transition:opacity .4s ease;translate:0 0;scale:1}}
+/* the wall's photos 12px apart, across and between the rows (was 8px; 2026-12-18) */
+.fan{--gap:12px}
+/* The wall, softer and roomier (2026-12-18): rounder corners, 16px of air between the photos, a softer
+   black and white, a hairline edge, and on hover the photo takes its colour back with a slow zoom */
+.fan{--gap:16px}
+.wt{border-radius:22px;position:relative;isolation:isolate;background:#eef0f4;transform:translateZ(0)}
+.wt::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(15,20,36,.07);pointer-events:none}
+.wt img{display:block;filter:grayscale(1) contrast(.9) brightness(1.07);
+  transition:filter .7s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1)}
+.wt:hover img{filter:none;transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.wt img{transition:filter .3s ease}.wt:hover img{transform:none}}
+/* Uneven frames on the golden ratio (2026-12-18): every photo keeps the row height and takes one of
+   three widths, the height x 1 (square), x 1.618 (golden) or x 2.618 (golden squared), in a different
+   order on each row so no two columns line up. Set by position in each set of eleven, so the track's
+   two halves stay equal and the drift loop has no seam. */
+.wt{width:calc(var(--th) * var(--r,1.618))}
+.wall-r1 .wt:nth-child(11n+1){--r:1.618}.wall-r1 .wt:nth-child(11n+2){--r:1}.wall-r1 .wt:nth-child(11n+3){--r:1.618}.wall-r1 .wt:nth-child(11n+4){--r:1.833}.wall-r1 .wt:nth-child(11n+5){--r:1}.wall-r1 .wt:nth-child(11n+6){--r:1.618}.wall-r1 .wt:nth-child(11n+7){--r:1.618}.wall-r1 .wt:nth-child(11n+8){--r:1}.wall-r1 .wt:nth-child(11n+9){--r:1.618}.wall-r1 .wt:nth-child(11n+10){--r:1.833}.wall-r1 .wt:nth-child(11n+11){--r:1}
+.wall-r2 .wt:nth-child(11n+1){--r:1}.wall-r2 .wt:nth-child(11n+2){--r:1.618}.wall-r2 .wt:nth-child(11n+3){--r:1.833}.wall-r2 .wt:nth-child(11n+4){--r:1}.wall-r2 .wt:nth-child(11n+5){--r:1.618}.wall-r2 .wt:nth-child(11n+6){--r:1}.wall-r2 .wt:nth-child(11n+7){--r:1.618}.wall-r2 .wt:nth-child(11n+8){--r:1.618}.wall-r2 .wt:nth-child(11n+9){--r:1}.wall-r2 .wt:nth-child(11n+10){--r:1.833}.wall-r2 .wt:nth-child(11n+11){--r:1.618}
+.wall-r3 .wt:nth-child(11n+1){--r:1.618}.wall-r3 .wt:nth-child(11n+2){--r:1.833}.wall-r3 .wt:nth-child(11n+3){--r:1}.wall-r3 .wt:nth-child(11n+4){--r:1.618}.wall-r3 .wt:nth-child(11n+5){--r:1}.wall-r3 .wt:nth-child(11n+6){--r:1.618}.wall-r3 .wt:nth-child(11n+7){--r:1.833}.wall-r3 .wt:nth-child(11n+8){--r:1}.wall-r3 .wt:nth-child(11n+9){--r:1.618}.wall-r3 .wt:nth-child(11n+10){--r:1}.wall-r3 .wt:nth-child(11n+11){--r:1.618}
+/* Taller photos so more of each one shows (2026-12-18): the row height grows with the screen, as tall as
+   three rows can be and still leave room above and below the wall (224px at the least, 272px at most);
+   the golden widths grow with it. Registered as a length so reel.js reads it in px. Photos are framed a
+   little above centre, where the faces are. */
+@property --th{syntax:"<length>";inherits:true;initial-value:224px}
+.fan{--th:clamp(224px, calc((var(--fh) - 96px) / 3), 272px)}
+.wt img{object-position:50% 32%}
+/* Wide frames 30% narrower (2.618 to 1.833 x the height), and the black and white made gentle on the
+   eyes (2026-12-18): the blacks lifted to a soft grey and the contrast eased, so the wall reads light
+   and quiet until a photo is hovered, when it takes its full colour back */
+.wt img{filter:grayscale(1) contrast(.72) brightness(1.2)}
+.wt:hover img{filter:none}
+/* Slower and lighter (2026-12-18): the rows drift 20% slower (each loop takes 1.25x as long), and the
+   resting black and white is paler still, with a fainter edge; a hovered photo still takes its full colour */
+.wall-r1 .wall-track{--dur:156.25s}
+.wall-r2 .wall-track{--dur:137.5s}
+.wall-r3 .wall-track{--dur:170s}
+.wt img{filter:grayscale(1) contrast(.6) brightness(1.3)}
+.wt::after{box-shadow:inset 0 0 0 1px rgba(15,20,36,.05)}
+.wt:hover img{filter:none}
+/* Airier wall (2026-12-18): white space at both sides (the rows start 72px in and fade softly at their
+   ends), the black and white lifted further by a thin white veil so no black reads as black, and the
+   colour a hovered photo returns to is a little muted */
+.wall-row{left:72px;width:1296px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%)}
+.wt img{filter:grayscale(1) contrast(.55) brightness(1.18)}
+.wt::after{background:rgba(255,255,255,.2);transition:background .9s cubic-bezier(.22,1,.36,1)}
+.wt:hover::after{background:rgba(255,255,255,0)}
+.wt:hover img{filter:saturate(.72) contrast(.92) brightness(1.04)}
+/* The wall seen through a window (Figma Career page, Section 5, 2026-12-18): a white plate with one
+   rounded window 1274 wide (66px squircle corners) laid over the three rows, so the photos are cut by
+   the window's edge rather than faded, and the plate casts a soft shadow into the window */
+.wall-row{-webkit-mask-image:none;mask-image:none}
+.wall-window{position:absolute;left:83px;width:1274px;top:var(--wy);height:calc(3 * var(--th) + 2 * var(--gap));
+  border-radius:66px;pointer-events:none;z-index:3;opacity:0;transition:opacity .6s ease;
+  box-shadow:0 0 0 120px #fff,inset 0 0 66px rgba(0,0,0,.28)}
+@supports (corner-shape:squircle){.wall-window{corner-shape:squircle;border-radius:96px}}
+.fan.in .wall-window{opacity:1;transition:opacity 1.1s cubic-bezier(.16,1,.3,1)}
+/* Zoom in after the reel (2026-12-18): the wall arrives as ONE piece, window and rows together, starting
+   small and growing to full size, so no empty window shows while the rows are still on their way */
+.fan{transform-origin:50% calc(var(--wy) + 1.5 * var(--th) + var(--gap));scale:.72;
+  transition:scale .5s cubic-bezier(.4,0,.2,1)}
+.fan.in{scale:1;transition:scale 1.5s cubic-bezier(.33,1,.68,1)}
+.wall-row,.wall-window{opacity:0;translate:0 0;scale:1;transition:opacity .4s ease}
+.fan.in .wall-row,.fan.in .wall-window{opacity:1;translate:0 0;scale:1;transition:opacity .8s ease-out;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.fan,.fan.in{scale:1;transition:none}}
+/* View Gallery hover as a WIPE (2026-12-18): its own hover blue sweeps in from the left and back out */
+.crew-cta{position:relative;isolation:isolate;--wipe:#0e22d6}
+.crew-cta::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(90deg,var(--wipe) 0,var(--wipe) 44%,transparent 56%) no-repeat;background-size:240% 100%;background-position:100% 0;
+  transition:background-position .5s cubic-bezier(.4,0,.2,1)}
+.crew-cta:hover::after,.crew-cta:focus-visible::after{background-position:0 0}
+.crew-cta:hover{background:#1631ff}
+@media (prefers-reduced-motion:reduce){.crew-cta::after{transition:none}}
+/* Floating wall (2026-12-18): a soft grey drop shadow under the window, drawn over the white plate around it */
+.wall-window{box-shadow:0 34px 70px -26px rgba(20,24,40,.28),0 12px 28px -14px rgba(20,24,40,.16),0 0 0 120px #fff,inset 0 0 66px rgba(0,0,0,.28)}
+/* Glowing View Gallery (2026-12-18, the owner asked for a glow): a blue halo all round in the button's
+   own blue, over the soft drop it already had; a little brighter on hover */
+.crew-cta{box-shadow:0 0 0 1px rgba(22,49,255,.18),0 0 22px 2px rgba(22,49,255,.45),0 0 54px 8px rgba(22,49,255,.28),0 14px 30px -10px rgba(22,49,255,.45);
+  transition:background-color .25s ease,box-shadow .45s cubic-bezier(.22,1,.36,1)}
+.crew-cta:hover,.crew-cta:focus-visible{box-shadow:0 0 0 1px rgba(22,49,255,.22),0 0 26px 4px rgba(22,49,255,.55),0 0 70px 12px rgba(22,49,255,.34),0 16px 34px -10px rgba(22,49,255,.5)}
+/* Disappearing edges (2026-12-18): inside the window the photos fade out over their last 150px at the
+   left and right, so they melt away at the sides instead of being cut by the frame */
+.wall-row{-webkit-mask-image:linear-gradient(90deg,transparent 11px,rgba(0,0,0,.25) 46px,#000 160px,#000 calc(100% - 160px),rgba(0,0,0,.25) calc(100% - 46px),transparent calc(100% - 11px));
+          mask-image:linear-gradient(90deg,transparent 11px,rgba(0,0,0,.25) 46px,#000 160px,#000 calc(100% - 160px),rgba(0,0,0,.25) calc(100% - 46px),transparent calc(100% - 11px))}
+/* Room for the wall's shadow (2026-12-18): the section and its pinned frame let the drop shadow run
+   past their bottom edge, and the section sits above the next one so its white does not cover it */
+.crew{overflow-clip-margin:140px;z-index:2}
+.crew-pin{overflow-clip-margin:140px}
+/* 20% more room (2026-12-18): Our Story to "Where the work feels like play" (105px to 126px), and the
+   people cards to "Why CashKaro?" (200px to 240px); everything below moves down with them */
+.page{--crew-gap:102px;--minds-h:1445px}
