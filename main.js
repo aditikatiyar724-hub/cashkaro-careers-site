@@ -212,7 +212,7 @@ const story = [
   { box: [200, 1380.71, 338.844, 452.54], rot: -2.5, img: "7132cfac862a3f5a", panel: "#fff3cf", tape: "#edc85be0", numC: "#b98300",
     num: "{03}", label: "A BIGGER BELIEF", title: "When others believed in our dream.",
     body: "Kalaari Capital and Mr. Ratan Tata backed our vision to make a difference in millions of lives." },
-  { box: [768.6, 1739.9, 343.584, 475.118], rot: 3, img: "12243b2d06f20619", panel: "#e0f4e5", tape: "#6bc48ae0", numC: "#2e9e55",
+  { box: [768.6, 1739.9, 343.584, 475.118], rot: 3, img: "story-today-diwali", panel: "#e0f4e5", tape: "#6bc48ae0", numC: "#2e9e55",
     num: "{04}", label: "THE NEXT CHAPTER", title: "And we're just getting started.",
     body: "From one idea to a family of products helping India shop, save and earn. Come build what comes next with us." },
 ];
