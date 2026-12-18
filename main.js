@@ -203,7 +203,7 @@ document.getElementById("brands").innerHTML = `<div class="brand-track">${brandS
 
 // ---------- Our Story taped cards ----------
 const story = [
-  { box: [151.49, 539.9, 348.448, 440.301], rot: 4, img: "802ff41fe0ac1581", panel: "#ffe6e3", tape: "#f28b82e0", numC: "#e0574a",
+  { box: [151.49, 539.9, 348.448, 440.301], rot: 4, img: "story-founders", panel: "#ffe6e3", tape: "#f28b82e0", numC: "#e0574a",
     num: "{01}", label: "THE SPARK", title: "It all started with a honeymoon.",
     body: "Planning their honeymoon, Rohan and Swati Bhargava found they could earn money back on their bookings." },
   { box: [810, 853.04, 344.86, 435.758], rot: -3.5, img: "6437740d4e0c13e3", panel: "#ddf3f7", tape: "#6cc5d3e0", numC: "#1f9aae",
