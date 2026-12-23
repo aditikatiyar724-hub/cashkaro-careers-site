@@ -1,0 +1,229 @@
+/* ===== V1 on phones (2026-12-23) =====
+   Loaded only at max-width 760px (index.html). The desktop page is a 1440px Figma canvas of absolutely
+   placed sections, zoomed to the window; here the canvas is undone and the sections stack in reading
+   order (the DOM holds them bottom layer first, so `order` puts them back). Desktop is untouched. */
+
+/* ---------- the page: a plain column ---------- */
+.page{width:100%;height:auto!important;zoom:1!important;display:flex;flex-direction:column;overflow:clip;--mh:max(600px,min(100svh,780px))}
+.page>*{position:relative;left:auto;top:auto}
+.hero-bg{order:1}
+.jobs{order:2}
+.jobs-band{order:3}
+.brands{order:4}
+.story{order:5}
+.events{order:6}
+.footer{order:7}
+
+/* shared type */
+.page .h88,.page .h44,.page .minds-h,.crew .crew-h{font-size:38px;line-height:1.08;letter-spacing:-1.4px;white-space:normal;text-wrap:balance}
+.page .sec-sub,.page .story-intro,.page .minds-sub,.page .journey-sub,.crew .crew-line{font-size:15px;line-height:1.55;white-space:normal}
+.eyebrow{font-size:12px;padding:6px 12px 6px 11px}
+
+/* ---------- HERO ---------- */
+.hero-bg{width:100%;height:var(--mh)}
+.hero-bg>*{left:0;translate:none;width:100%!important;height:100%!important}
+.hero-clip{height:100%}
+.hero-fade{top:auto!important;bottom:0;height:42%!important;background:linear-gradient(180deg,#0000 0%,#00000080 45%,#000 100%)}
+.hero-grade{background:linear-gradient(180deg,rgba(8,6,4,.4) 0%,rgba(8,6,4,0) 28%,rgba(8,6,4,.2) 55%,rgba(8,6,4,.6) 100%)}
+.hero-bg.is-v3 .hero-vignette{background:linear-gradient(180deg,rgba(6,9,22,.5) 0%,rgba(6,9,22,.12) 28%,rgba(6,9,22,.3) 58%,rgba(6,9,22,.7) 100%)}
+
+.site-logo{position:absolute;left:20px;top:22px}
+.site-logo img{height:22px}
+.site-nav{position:absolute;right:20px;top:22px;height:22px;gap:18px}
+.site-nav a{font-size:13px}
+
+.page .hero{position:absolute;z-index:4;left:0;top:0;width:100%;height:var(--mh);padding:0 20px 64px;justify-content:flex-end;gap:22px}
+.hero-copy,.hc-2{width:100%}
+.hc{gap:12px}
+.hero-title,.hc-2 .hero-title{font-size:42px;line-height:1.04;letter-spacing:-1.2px;white-space:normal}
+.hero-sub,.hc-2 .hero-sub{font-size:15px;line-height:1.45;white-space:normal}
+
+/* search bars (hero and journey) */
+.search,.hero .search{zoom:1;width:100%;gap:8px;padding:6px 6px 6px 18px;justify-content:space-between}
+.search-field{width:auto;flex:1;min-width:0;gap:10px}
+.search-field::before{width:18px;height:18px}
+.search-field input{width:100%;font-size:15px;letter-spacing:-.4px}
+.search-hint{left:28px;font-size:15px;letter-spacing:-.4px}
+.search-btn{padding:12px 20px;font-size:15px}
+
+/* ---------- JOBS: wide list cards stacked down the page ---------- */
+.jobs{width:100%;background:#000;display:flex;flex-direction:column;gap:18px;padding:12px 20px 32px}
+.job-wrap{width:100%;display:flex;min-width:0}
+.job-wrap:nth-child(n+3){display:none}
+.job{flex:1;min-width:0;gap:30px;padding:28px 24px 24px;border-radius:28px}
+.job-plate{display:none}
+/* top: icon on its own line, then department, role and tags stacked */
+.job-top{flex-direction:column;align-items:flex-start;gap:22px}
+.avatar{width:56px;height:56px;flex:none}.avatar::after{width:46px;height:46px}.avatar svg{width:22px;height:22px}
+.job-meta{gap:18px;min-width:0;width:100%}
+.job-names{gap:6px;white-space:normal}
+.job-dept{font-size:13.5px;color:#6b7280}
+.job-role{font-size:24px;line-height:1.18;letter-spacing:-.8px;white-space:normal}
+.tags{gap:8px}
+.tag{padding:6px 10px;border-radius:8px;font-size:11px;letter-spacing:.3px;white-space:nowrap}
+/* bottom: experience with a small label, Apply on the right */
+.job-foot{gap:22px}
+.dash{width:100%;height:0;border-top:1.5px dashed #0000002e}
+.dash-in{display:none}
+.job-row{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.job-exp{font-size:18px;letter-spacing:-.4px;display:flex;flex-direction:column;gap:4px}
+.job-exp::before{content:"Experience";font-weight:400;font-size:12px;letter-spacing:0;color:#9ca3af}
+.apply{padding:15px 26px;font-size:15px;flex:none}
+
+.jobs-band{width:100%;height:auto;padding:4px 0 40px;border-radius:0 0 28px 28px}
+.jobs-band .cta{position:relative;left:auto;bottom:auto;translate:none;margin:0 auto;width:max-content;font-size:15px;padding:6px 6px 6px 24px}
+.cta-arrow{width:40px;height:40px}
+
+/* ---------- BRANDS ---------- */
+.brands{width:100%;padding:22px 0}
+
+/* ---------- OUR STORY: a compact zigzag, cards alternating either side of the dotted line ---------- */
+.story{width:100%;height:auto;padding:56px 20px 64px;display:grid;grid-template-columns:1fr 1fr;column-gap:26px;align-items:center}
+.story>*{position:relative}
+.story>.arc,.story>.tilt,.story .hashtag,.story .path,.story .node,.story .node-dot{display:none}
+.story-header{left:auto;top:auto;gap:14px;grid-column:1/-1;grid-row:1;justify-self:center;margin-bottom:34px}
+.story-intro{width:auto;max-width:330px}
+#storyCards{display:contents}
+/* the dotted line, the desktop path's colour and dash, straight down the middle */
+.story::before{content:"";grid-column:1/-1;grid-row:2/6;justify-self:center;align-self:stretch;width:0;margin:-6px 0 40px;
+  border-left:2px dashed #9aa3b5;pointer-events:none}
+.story .year{left:auto!important;top:auto!important;font-size:40px;letter-spacing:-1.6px;margin:0;text-align:center;justify-self:stretch}
+.story>.year:nth-of-type(1){grid-column:2;grid-row:2}
+#storyCards>.tilt:nth-child(1){grid-column:1;grid-row:2}
+.story>.year:nth-of-type(2){grid-column:1;grid-row:3}
+#storyCards>.tilt:nth-child(2){grid-column:2;grid-row:3}
+.story>.year:nth-of-type(3){grid-column:2;grid-row:4;font-size:32px;letter-spacing:-1.2px}
+#storyCards>.tilt:nth-child(3){grid-column:1;grid-row:4}
+.story>.year:nth-of-type(4){grid-column:1;grid-row:5}
+#storyCards>.tilt:nth-child(4){grid-column:2;grid-row:5}
+/* a node on the line beside each year */
+.story .year::before{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#6cc5d3;
+  box-shadow:0 0 0 4px #ecf3ff,0 0 10px 4px #6cc5d366}
+.story>.year:nth-of-type(odd)::before{left:-20px}
+.story>.year:nth-of-type(even)::before{right:-20px}
+#storyCards>.tilt{position:relative;left:auto!important;top:auto!important;width:115%!important;height:auto!important;padding:26px 0 18px}
+.story .tstack{width:100%}
+/* each tilted card sits 12px off the screen edge (the tilt pushes corners out by different amounts) */
+/* 15% wider than their column, reaching in over the line (it passes behind them) */
+#storyCards>.tilt:nth-child(odd){justify-self:start}
+#storyCards>.tilt:nth-child(even){justify-self:end}
+#storyCards>.tilt:nth-child(1){translate:-1.2px 0}
+#storyCards>.tilt:nth-child(2){translate:6.7px 0}
+#storyCards>.tilt:nth-child(3){translate:-2.6px 0}
+#storyCards>.tilt:nth-child(4){translate:-1.8px 0}
+.tcard{width:100%;padding:7px;border-radius:16px;gap:0;filter:drop-shadow(0 2px 4px #1f294d0d) drop-shadow(0 14px 18px #1f294d1a)}
+.tphoto{width:100%;height:136px;border-radius:11px}
+.tphoto img{left:0;top:0;width:100%;height:100%}
+.tpanel{padding:9px 3px 5px;gap:5px}
+.tape-box{left:50%;top:-20px;width:24px;height:40px;margin-left:-12px}
+.tape{width:18px;height:38px}
+.ttitle{font-size:13.5px;letter-spacing:-.2px;line-height:1.2}
+.tbody{font-size:11px;line-height:1.42;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tdots i{scale:.42}
+.tdot-arc{width:30px;height:30px}
+.story::after{height:90px}
+/* Our Story on phones: everything simply there, no reveal (the desktop reveal waits on the drawing line, not drawn here) */
+.js .story .rv,.js .story .rv.pop{opacity:1!important;transform:none!important;transition:none!important}
+.js #storyCards .ttitle,.js #storyCards .tbody{opacity:1!important;transform:none!important;transition:none!important}
+
+/* ---------- EVENTS: the white sheet holding the rest ---------- */
+.events{width:100%;height:auto!important;border-radius:0;display:flex;flex-direction:column;overflow:clip}
+.events>*{position:relative;left:auto;top:auto}
+
+/* Where the work feels like play: no pinned reel; the heading, then the three drifting rows of photos */
+.crew{width:100%;height:auto!important;top:auto;padding:56px 0 48px;overflow:hidden}
+.crew-pin{position:relative;height:auto;min-height:0;padding:0;overflow:visible}
+.crew-pin .crew-ics,.crew-pin .reel,.wall-window{display:none}
+.crew-pin .crew-h,.crew-pin .crew-line,.crew-pin .fan{translate:none!important;opacity:1!important}
+.crew .crew-h{padding:0 20px}
+.crew .crew-line{margin-top:14px;padding:0 24px}
+.fan{position:relative;left:auto;top:auto;width:100%;height:auto;margin-top:32px;scale:1!important;--th:150px;--gap:10px;
+  display:flex;flex-direction:column;gap:var(--gap);pointer-events:auto}
+.wall-row{position:relative;left:0;top:auto!important;width:100%;opacity:1!important;translate:none!important;scale:1!important;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+.wall-track{animation-play-state:running!important}
+.wt{border-radius:16px}
+.crew-pin .crew-nav{position:relative;left:auto;right:auto;bottom:auto;margin-top:34px}
+.crew-cta{height:54px;font-size:15px;padding:6px 6px 6px 22px}
+.crew-cta-arrow{width:42px;height:42px}
+
+/* The people behind the savings: two cards a row */
+.minds{width:100%;height:auto;padding:48px 16px 32px}
+.minds-head{padding:0 4px}
+.minds-sub{margin-top:14px}
+.minds-grid,.pc-grid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin:40px 0 0}
+.mind.pc{padding-top:0}
+.pc-card{padding:8px 8px 14px;border-radius:18px}
+.pc-ph{border-radius:12px}
+.pc-text{padding:12px 4px 0 4px}
+.pc .mind-name{font-size:18px}
+.pc-role{font-size:12.5px;margin-top:5px}
+.pc-marks{display:none}
+
+/* We love what we do: the four cards in a 2x2 grid, compact; a card grows when opened */
+.values{width:auto;height:auto;margin:24px 12px 0;padding:48px 0 12px;overflow:visible;top:auto}
+.values>*{position:relative}
+.values-header{left:auto;translate:none;top:auto;padding:0 12px}
+.bento{left:auto;right:auto;top:auto;height:auto;transform:none;margin-top:28px;
+  grid-template-columns:1fr 1fr;grid-template-rows:none;grid-template-areas:none;grid-auto-rows:auto;gap:10px}
+.vcard{grid-area:auto!important;border-radius:20px;min-height:210px}
+.vcard:hover{transform:none}
+.vcard:hover :is(.v1-art,.v2-art,.v3-art,.v4-art){transform:none}
+.vtext,.vcard-2 .vtext,.vcard-3 .vtext{position:relative;left:auto;right:auto;top:auto;width:auto;padding:16px 14px}
+.vtitle,.vcard-1 .vtitle,.vcard-2 .vtitle,.vcard-4 .vtitle{padding-right:36px;width:auto}
+.vtitle{font-size:16px;line-height:1.2;letter-spacing:-.3px}
+.vbody{font-size:12.5px;line-height:1.4;padding-right:0}
+.vbody-wrap{--vgap:8px}
+.vcard-2 .vbody-wrap{--vgap:8px}
+.vgo,.vcard-2 .vgo,.vcard-4 .vtext .vgo{position:absolute;left:auto;right:12px;top:12px;bottom:auto;width:30px;height:30px;margin:0;z-index:2}
+.vgo svg{width:16px;height:16px}
+.vcard.open .vtext{padding-bottom:100px}
+/* the art, smaller, in the bottom-right corner */
+.v1-art{left:auto;right:-150px;translate:none;scale:.3;bottom:-36px;transform-origin:50% 100%}
+.v2-art{width:96px;height:96px;top:auto;bottom:6px;right:2px}
+.v3-art{width:88px;height:104px;right:6px;bottom:-10px}
+.v4-art{left:auto;right:-112px;translate:none;scale:.32;bottom:-12px;transform-origin:50% 100%}
+
+/* Different minds. One big team.: the open card on top, the rest stacked behind it */
+.team{width:auto;height:auto;margin:24px 12px 0;padding:48px 0 30px;top:auto;scale:1!important;border-radius:28px!important}
+.team>*{position:relative}
+.dotfield{position:absolute!important;width:600px;height:200px}
+.team-header{left:auto;translate:none;top:auto;padding:0 18px}
+.team-carousel{left:auto;top:auto;width:100%;height:500px;margin-top:28px}
+.ts{flex-direction:column-reverse}
+.ts[data-slot="0"]{--w:min(300px,calc(100vw - 72px));--h:480px}
+.ts[data-slot="-1"]{--w:250px;--h:400px;--x:-34px}
+.ts[data-slot="1"]{--w:250px;--h:400px;--x:34px}
+.ts[data-slot="-2"]{--w:210px;--h:330px;--x:-58px}
+.ts[data-slot="2"]{--w:210px;--h:330px;--x:58px}
+.ts[data-slot="-3"]{--w:180px;--h:280px;--x:-64px}
+.ts[data-slot="3"]{--w:180px;--h:280px;--x:64px}
+.ts-text,.ts[data-slot="0"] .ts-text{width:100%}
+.ts:not([data-slot="0"]) .ts-text{height:0}
+.ts-text-in{width:100%;height:auto;padding:16px 14px 8px}
+.ts-name{top:0;font-size:21px}
+.ts-quote{margin-top:10px;font-size:14px;line-height:1.5}
+.ts-qmark{height:20px;font-size:44px}
+.ts-role{padding-top:12px;font-size:11px}
+.ts-photo{min-height:0}
+.ts-dots{left:auto;translate:none;top:auto;justify-content:center;margin-top:22px}
+
+/* Let's begin the Journey: the words and search, then the Diwali photo fading into the footer */
+.journey{order:2;left:auto;top:auto;width:100%;padding:64px 20px 28px;gap:22px}
+.journey .h88{font-size:38px;line-height:1.08;letter-spacing:-1.4px}
+.journey-img{order:3;left:auto;width:100%;height:360px}
+.journey-img img{top:0;height:100%;object-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,#0000 0%,#000 30%);mask-image:linear-gradient(180deg,#0000 0%,#000 30%)}
+.journey-fade{display:none}
+
+/* ---------- FOOTER ---------- */
+.footer{width:100%;height:auto;top:auto}
+.foot{width:auto;padding:40px 20px 24px}
+.foot-top{grid-template-columns:1fr;gap:32px}
+.foot-groups{grid-template-columns:repeat(2,1fr);gap:24px 16px}
+.foot-groups a{min-height:36px;font-size:14px}
+.foot-base{margin-top:32px;padding-bottom:64px}
+
+/* the fixed scroll-up badge, smaller on a phone */
+body .su{width:62px;height:62px;right:14px;bottom:56px}
+body .su .su-ring text{font-size:15px}
